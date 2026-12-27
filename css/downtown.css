@@ -1,0 +1,308 @@
+/* ==========================================================================
+   Downtown Brooklyn Roofing: shared styles (every page)
+   Brand (sent to Sean Dec 7): red #D62828 (hover #B71C1C), very dark navy
+   #090427 for dark surfaces, black text, white and a cool light neutral.
+   Font: Inter, same as every company site.
+   Links never get a text decoration on this site (Nitesh, Dec 21): links
+   change color on hover, linked titles carry a small arrow instead.
+
+     1. Tokens and base
+     2. Layout helpers, headings, buttons, text links
+     3. Photo backgrounds (banners and bands)
+     4. Top bar and header
+     5. Desktop dropdowns
+     6. Drawer (below 1280px)
+     7. Quote forms
+     8. Footer
+   ========================================================================== */
+
+/* 1. Tokens and base ----------------------------------------------------- */
+:root {
+  --dt-red: #D62828;
+  --dt-red-dark: #B71C1C;
+  --dt-red-soft: #FF6B6B;                              /* red that reads on navy */
+  --dt-red-tint: #FCECEC;
+  --dt-navy: #090427;
+  --dt-navy-2: #17124A;                                /* raised surfaces on navy */
+  --dt-navy-tint: #ECEBF5;
+  --dt-black: #000000;
+  --dt-text: #000000;
+  --dt-soft: #F3F3F7;                                  /* cool light neutral */
+  --dt-line: #DCDBE6;
+  --dt-gold: #FBBC04;
+
+  --dt-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --dt-radius: 12px;
+  --dt-radius-sm: 8px;
+  --dt-shadow: 0 18px 40px -20px rgba(9, 4, 39, .5);
+  --dt-container: 92rem;                               /* same container as the other sites */
+  --dt-gutter: clamp(1.25rem, 4vw, 4.375rem);          /* same side spacing as the other sites */
+  --dt-section: clamp(1.5rem, 1.3rem + 1vw, 2.25rem);  /* section padding (Sean: tight) */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+/* overflow-x: clip on html AND body locks phones against sideways scrolling
+   (Sean, Dec 18); clip (not hidden) keeps the sticky header working. */
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { margin: 0; overflow-x: clip; background: #fff; color: var(--dt-text); font-family: var(--dt-font); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 3px solid var(--dt-red); outline-offset: 3px; }
+
+.dt-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.dt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.dt-skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: .75rem 1rem; border-radius: var(--dt-radius-sm); background: var(--dt-navy); color: #fff; font-weight: 700; }
+.dt-skip:focus { top: 1rem; }
+.dt-tel { white-space: nowrap; }
+
+/* 2. Layout helpers, headings, buttons, text links ------------------------ */
+.dt-container { width: 100%; max-width: var(--dt-container); margin-inline: auto; padding-inline: var(--dt-gutter); }
+#estimate, #contact { scroll-margin-top: 6rem; }   /* form anchors stop below the sticky header */
+.dt-section { padding-block: var(--dt-section); }
+.dt-section--soft { background: var(--dt-soft); }
+.dt-section--navy { background: var(--dt-navy); color: #fff; }
+
+/* Eyebrow: sentence case with the logo's roof peak in front */
+.dt-eyebrow { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: .55rem; color: var(--dt-red); font-size: .9375rem; font-weight: 700; line-height: 1.3; }
+.dt-eyebrow::before { content: ""; flex: none; width: .7rem; height: .7rem; margin-top: .4rem; border-top: 3px solid currentColor; border-left: 3px solid currentColor; transform: rotate(45deg); }
+.dt-eyebrow--light { color: #fff; }
+.dt-eyebrow--light::before { border-color: var(--dt-red-soft); }
+
+.dt-title { font-size: clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
+.dt-title--light { color: #fff; }
+.dt-lede { margin-top: .75rem; font-size: 1.0938rem; }
+.dt-head { max-width: 46rem; margin-bottom: clamp(1.25rem, 1rem + 1vw, 1.75rem); }
+.dt-head--split { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; max-width: none; }
+.dt-head--split > div:first-child { max-width: 40rem; }
+.dt-head__text { max-width: 32rem; }
+.dt-head__aside { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; max-width: 28rem; }
+
+.dt-stars { color: var(--dt-gold); letter-spacing: .08em; }
+
+.dt-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: 3.2rem; padding: .8rem 1.5rem; border: 2px solid transparent; border-radius: var(--dt-radius-sm);
+  font-size: 1rem; font-weight: 700; line-height: 1.2; text-align: center; white-space: nowrap;
+  cursor: pointer; transition: background-color .18s, border-color .18s, color .18s;
+}
+.dt-btn svg { flex: none; width: 1.15rem; height: 1.15rem; }
+.dt-btn--sm { min-height: 2.6rem; padding: .5rem 1.05rem; font-size: .9375rem; }
+.dt-btn--lg { min-height: 3.5rem; padding: .85rem 1.75rem; font-size: 1.0625rem; }
+.dt-btn--block { width: 100%; }
+.dt-btn--red { background: var(--dt-red); color: #fff; }
+.dt-btn--red:hover { background: var(--dt-red-dark); }
+.dt-btn--navy { background: var(--dt-navy); color: #fff; }
+.dt-btn--navy:hover { background: var(--dt-navy-2); }
+.dt-btn--white { background: #fff; color: var(--dt-navy); }
+.dt-btn--white:hover { background: var(--dt-navy-tint); }
+.dt-btn--line { border-color: var(--dt-navy); color: var(--dt-navy); }
+.dt-btn--line:hover { background: var(--dt-navy); color: #fff; }
+/* Button pair: Get a Free Estimate + Call, same size, Call on the right */
+.dt-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; width: fit-content; max-width: 100%; }
+.dt-pair .dt-btn { width: 100%; }
+@media (max-width: 35rem) { .dt-pair { grid-template-columns: 1fr; width: 100%; } }
+
+/* Text links: red and bold, darker on hover. No text decoration. */
+.dt-link { color: var(--dt-red); font-weight: 700; transition: color .18s; }
+.dt-link:hover { color: var(--dt-red-dark); }
+.dt-more { display: inline-flex; align-items: center; gap: .4rem; color: var(--dt-red); font-weight: 700; transition: color .18s, gap .18s; }
+.dt-more svg { flex: none; width: 1rem; height: 1rem; }
+.dt-more:hover { gap: .6rem; color: var(--dt-red-dark); }
+/* Linked titles (cards, lists): black, red on hover, with a small red arrow */
+.dt-tlink { display: inline-flex; align-items: center; gap: .45rem; transition: color .18s; }
+.dt-tlink svg { flex: none; width: .95em; height: .95em; color: var(--dt-red); stroke-width: 2.5; transition: transform .18s; }
+.dt-tlink:hover { color: var(--dt-red); }
+.dt-tlink:hover svg { transform: translateX(3px); }
+
+.dt-ticks { display: grid; gap: .4rem; }
+.dt-ticks li { display: flex; align-items: flex-start; gap: .55rem; font-weight: 500; }
+.dt-ticks svg { flex: none; width: 1.2rem; height: 1.2rem; margin-top: .15rem; color: var(--dt-red); stroke-width: 3; }
+
+.dt-iconbox { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: var(--dt-radius-sm); background: var(--dt-navy); color: #fff; }
+.dt-iconbox svg { width: 1.4rem; height: 1.4rem; }
+
+/* "Swipe to see more" under rows that scroll sideways on phones */
+.dt-swipe { display: none; align-items: center; justify-content: center; gap: .4rem; margin-top: .85rem; font-size: .875rem; font-weight: 600; }
+.dt-swipe svg { width: 1rem; height: 1rem; color: var(--dt-red); }
+.dt-swipe__back { transform: rotate(180deg); }
+
+/* 3. Photo backgrounds ------------------------------------------------------
+   Any full-width banner or band: a real photo under a navy (#090427) wash.
+   <section class="dt-photobg ..."><img class="dt-photobg__img" src alt=""> ...
+   Set --dt-shade (0 to 1) on the element to change the wash; default .8. */
+.dt-photobg { position: relative; isolation: isolate; overflow: hidden; background: var(--dt-navy); color: #fff; }
+.dt-photobg__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.dt-photobg::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--dt-navy); opacity: var(--dt-shade, .8); pointer-events: none; }
+
+/* 4. Top bar and header ---------------------------------------------------- */
+.dt-topbar { background: var(--dt-navy); color: #fff; font-size: .875rem; }
+.dt-topbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.125rem; }
+.dt-topbar__info { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; }
+.dt-topbar__info li { display: flex; align-items: center; gap: .45rem; }
+.dt-topbar__info svg { width: 1rem; height: 1rem; color: var(--dt-red-soft); }
+.dt-topbar__info a { transition: color .18s; }
+.dt-topbar__info a:hover { color: var(--dt-red-soft); }
+.dt-social { display: flex; align-items: center; gap: .25rem; }
+.dt-social a { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 6px; color: #fff; transition: background-color .18s; }
+.dt-social a:hover { background: var(--dt-red); }
+.dt-social svg { width: 1rem; height: 1rem; }
+.dt-social--box { gap: .5rem; }
+.dt-social--box a { width: 2.5rem; height: 2.5rem; border: 1px solid rgba(255, 255, 255, .2); }
+
+.dt-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--dt-line); background: #fff; }
+.dt-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; min-height: 5.25rem; }
+.dt-header__brand { flex: none; }
+.dt-header__brand img { width: auto; max-width: none; height: 4.75rem; }
+.dt-header__actions { display: flex; align-items: center; gap: .6rem; }
+
+.dt-nav { display: none; }
+.dt-nav__list { display: flex; align-items: center; gap: .1rem; }
+.dt-nav__item { position: relative; }
+.dt-nav__link {
+  position: relative; display: inline-flex; align-items: center; gap: .3rem; padding: 1.7rem .75rem;
+  border: 0; background: none; color: var(--dt-black); font-size: .9688rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: color .18s;
+}
+/* Active page and hover: red text only (no bar under the link) */
+.dt-nav__link:hover, .dt-nav__link[aria-expanded="true"], .dt-nav__link[aria-current] { color: var(--dt-red); }
+.dt-nav__chev { width: .95rem; height: .95rem; transition: transform .18s; }
+.dt-nav__link[aria-expanded="true"] .dt-nav__chev { transform: rotate(180deg); }
+
+/* Header pair: Free Estimate (outline) + Call (red), same size, Call on the right */
+.dt-header__est { min-height: 3rem; padding-block: .55rem; }
+.dt-callbtn { display: inline-flex; align-items: center; gap: .6rem; min-height: 3rem; padding: .3rem 1.1rem .3rem .3rem; border-radius: var(--dt-radius-sm); background: var(--dt-red); color: #fff; font-size: 1.0313rem; font-weight: 700; white-space: nowrap; transition: background-color .18s; }
+.dt-callbtn:hover { background: var(--dt-red-dark); }
+.dt-callbtn__icon { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 6px; background: var(--dt-navy); }
+.dt-callbtn__icon svg { width: 1.1rem; height: 1.1rem; }
+
+.dt-burger { display: inline-flex; align-items: center; gap: .55rem; min-height: 3rem; padding: .5rem 1rem; border: 2px solid var(--dt-navy); border-radius: var(--dt-radius-sm); background: #fff; color: var(--dt-navy); font-weight: 700; cursor: pointer; }
+.dt-burger__bars { display: grid; gap: 4px; width: 1.15rem; }
+.dt-burger__bars span { display: block; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+.dt-burger[aria-expanded="true"] .dt-burger__bars span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.dt-burger[aria-expanded="true"] .dt-burger__bars span:nth-child(2) { opacity: 0; }
+.dt-burger[aria-expanded="true"] .dt-burger__bars span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+.dt-header__est { display: none; }
+@media (min-width: 80rem) {
+  .dt-nav { display: block; }
+  .dt-burger { display: none; }
+}
+@media (min-width: 90rem) { .dt-header__est { display: inline-flex; } }
+@media (max-width: 47.99rem) {
+  .dt-topbar__info li + li, .dt-topbar .dt-social { display: none; }
+  .dt-topbar__inner { justify-content: center; }
+  .dt-header__inner { min-height: 4.25rem; gap: .6rem; }
+  .dt-header__brand img { height: 3.5rem; }
+  .dt-callbtn { padding-right: .9rem; }
+  .dt-callbtn__num { display: none; }
+  .dt-callbtn__icon { width: 2.2rem; height: 2.2rem; }
+}
+
+/* 5. Desktop dropdowns --------------------------------------------------- */
+.dt-drop {
+  position: absolute; top: calc(100% - .6rem); left: 0; z-index: 60; width: max-content; min-width: 19rem; padding: 1.25rem;
+  border: 1px solid var(--dt-line); border-top: 3px solid var(--dt-red); border-radius: var(--dt-radius); background: #fff; box-shadow: var(--dt-shadow);
+}
+.dt-drop::before { content: ""; position: absolute; inset: -1rem 0 auto; height: 1rem; }
+.dt-drop[hidden] { display: none; }
+.dt-drop--two { display: grid; grid-template-columns: repeat(2, 15.5rem); gap: 0 1.25rem; }
+.dt-drop__head { margin: 0 0 .45rem .55rem; color: var(--dt-red); font-size: .875rem; font-weight: 700; }
+.dt-drop__list { display: grid; gap: .05rem; }
+.dt-drop__link { display: flex; align-items: center; gap: .7rem; padding: .5rem .55rem; border-radius: var(--dt-radius-sm); font-size: .9688rem; font-weight: 600; }
+.dt-drop__link:hover, .dt-drop__link[aria-current] { background: var(--dt-soft); color: var(--dt-red); }
+.dt-drop__icon { display: grid; place-items: center; flex: none; width: 2.1rem; height: 2.1rem; border-radius: var(--dt-radius-sm); background: var(--dt-navy-tint); color: var(--dt-navy); }
+.dt-drop__icon svg { width: 1.05rem; height: 1.05rem; }
+.dt-drop__link:hover .dt-drop__icon { background: var(--dt-red); color: #fff; }
+.dt-drop__all { display: inline-flex; align-items: center; gap: .4rem; margin: .45rem .55rem 0; color: var(--dt-red); font-size: .9375rem; font-weight: 700; transition: color .18s, gap .18s; }
+.dt-drop__all svg { width: 1rem; height: 1rem; }
+.dt-drop__all:hover, .dt-drop__all[aria-current] { gap: .6rem; color: var(--dt-red-dark); }
+.dt-drop__foot { display: flex; align-items: center; justify-content: space-between; gap: .75rem; grid-column: 1 / -1; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--dt-line); white-space: nowrap; }
+.dt-drop__mark { display: inline-flex; align-items: center; gap: .45rem; font-size: .875rem; font-weight: 600; }
+.dt-drop__mark svg { width: 1.1rem; height: 1.1rem; color: var(--dt-red); }
+
+/* 6. Drawer (below 1280px) ---------------------------------------------- */
+.dt-drawer { position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - 7rem); max-height: calc(100dvh - 7rem); overflow-y: auto; border-top: 1px solid var(--dt-line); background: #fff; box-shadow: var(--dt-shadow); }
+.dt-drawer[hidden] { display: none; }
+.dt-drawer nav { padding-block: .25rem 1rem; }
+.dt-drawer__list > li { border-bottom: 1px solid var(--dt-line); }
+.dt-drawer__link { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: .65rem .25rem; border: 0; background: none; color: var(--dt-black); font-size: 1.0625rem; font-weight: 700; text-align: left; cursor: pointer; }
+.dt-drawer__link[aria-current], .dt-drawer__link[aria-expanded="true"] { color: var(--dt-red); }
+.dt-drawer__link svg { width: 1.2rem; height: 1.2rem; transition: transform .18s; }
+.dt-drawer__link[aria-expanded="true"] svg { transform: rotate(180deg); }
+.dt-drawer__sub { display: grid; gap: .1rem; padding: 0 0 .8rem .75rem; }
+.dt-drawer__sub[hidden] { display: none; }
+.dt-drawer__sub a { display: block; padding: .45rem .25rem; font-weight: 500; }
+.dt-drawer__sub a:hover, .dt-drawer__sub a[aria-current] { color: var(--dt-red); }
+.dt-drawer__sub .dt-drawer__all { color: var(--dt-red); font-weight: 700; }
+.dt-drawer__actions { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1rem; }
+@media (max-width: 30rem) { .dt-drawer__actions { grid-template-columns: 1fr; } }
+
+/* 7. Quote forms ----------------------------------------------------------
+   White card with a navy title strip and a red rule under it.
+   Homepage and service-page forms have no email field (contact page only). */
+.dt-quote { overflow: hidden; border-radius: var(--dt-radius); background: #fff; color: var(--dt-black); box-shadow: var(--dt-shadow); }
+.dt-quote__head { padding: .7rem 1.35rem .65rem; border-bottom: 3px solid var(--dt-red); background: var(--dt-navy); color: #fff; text-align: center; }
+.dt-quote__title { font-size: 1.375rem; font-weight: 800; line-height: 1.2; letter-spacing: -.015em; }
+.dt-quote__sub { margin-top: .1rem; color: rgba(255, 255, 255, .88); font-size: .9375rem; }
+.dt-quote__body { padding: .85rem 1.35rem 1rem; }
+.dt-form { display: grid; gap: .65rem; }
+.dt-form[hidden] { display: none; }
+.dt-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+.dt-field { display: grid; gap: .25rem; }
+.dt-field__label { font-size: .875rem; font-weight: 700; line-height: 1.35; }
+.dt-field__input { width: 100%; min-height: 2.85rem; padding: .55rem .85rem; border: 1.5px solid #CFCEDB; border-radius: var(--dt-radius-sm); background: #FAFAFC; color: var(--dt-black); font-size: 1rem; }
+.dt-field__input::placeholder { color: #66657A; }
+.dt-field__input:focus { border-color: var(--dt-navy); outline: none; background: #fff; box-shadow: 0 0 0 3px rgba(9, 4, 39, .12); }
+.dt-field__input[aria-invalid="true"] { border-color: var(--dt-red); }
+.dt-field__input--area { height: 5.25rem; min-height: 4.5rem; resize: vertical; line-height: 1.45; }
+.dt-field__error { color: var(--dt-red-dark); font-size: .875rem; font-weight: 600; }
+.dt-form__note, .dt-form__private { display: flex; align-items: center; justify-content: center; gap: .45rem; font-size: .9063rem; font-weight: 600; line-height: 1.35; }
+.dt-form__note svg, .dt-form__private svg { flex: none; width: 1.05rem; height: 1.05rem; color: var(--dt-red); }
+.dt-form__private { margin-top: -.3rem; font-weight: 500; }
+/* Inside a white form box "Google 5-Stars" is big (Sean, Dec 18: about 50% bigger than the notes) */
+.dt-form__google { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .15rem .55rem; margin-top: -.1rem; font-size: 1.4rem; font-weight: 800; line-height: 1.25; }
+@media (max-width: 23.5rem) { .dt-form__google { font-size: 1.25rem; } }
+.dt-quote__done { padding: 1.5rem .5rem; text-align: center; }
+.dt-quote__done[hidden] { display: none; }
+.dt-quote__done-icon { display: inline-grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--dt-red); color: #fff; }
+.dt-quote__done-icon svg { width: 1.6rem; height: 1.6rem; stroke-width: 3; }
+.dt-quote__done-title { margin-top: 1rem; font-size: 1.35rem; font-weight: 800; }
+.dt-quote__done-text { margin-top: .5rem; }
+.dt-quote__done-text a { color: var(--dt-red); font-weight: 700; }
+.dt-quote__done-text a:hover { color: var(--dt-red-dark); }
+@media (max-width: 30rem) { .dt-form__row { grid-template-columns: 1fr; } }
+
+/* 8. Footer (short: ends at the copyright row) -----------------------------
+   The CTA band on top is a .dt-photobg (photo under a navy wash). */
+.dt-footer { background: var(--dt-navy); color: #fff; }
+.dt-footer__cta { --dt-shade: .8; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.dt-footer__cta .dt-photobg__img { object-position: 50% 58%; }
+.dt-footer__cta-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; padding-block: clamp(2rem, 1.6rem + 1.5vw, 2.75rem); }
+.dt-footer__cta-title { font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.125rem); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+.dt-footer__cta p { margin-top: .3rem; color: rgba(255, 255, 255, .9); }
+.dt-footer__top { display: grid; grid-template-columns: 1.45fr 1fr 1fr 1.25fr; gap: 2.5rem; padding-block: 2.25rem; }
+.dt-footer__logo { display: inline-block; }
+.dt-footer__logo img { width: auto; max-width: none; height: 6rem; }
+.dt-footer__about { max-width: 24rem; margin-block: 1rem; color: rgba(255, 255, 255, .88); font-size: .9688rem; }
+.dt-footer__heading { margin-bottom: 1rem; font-size: 1.0625rem; font-weight: 800; }
+.dt-footer__col ul { display: grid; gap: .6rem; }
+.dt-footer__col a { color: rgba(255, 255, 255, .88); transition: color .18s; }
+.dt-footer__col a:hover { color: var(--dt-red-soft); }
+.dt-footer__contact li { display: flex; align-items: flex-start; gap: .6rem; color: rgba(255, 255, 255, .88); }
+.dt-footer__contact svg { flex: none; width: 1.1rem; height: 1.1rem; margin-top: .25rem; color: var(--dt-red-soft); }
+.dt-footer__rating svg { width: 1.2rem; height: 1.2rem; margin-top: .2rem; }
+.dt-footer__rating strong { color: #fff; }
+.dt-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.25rem; border-top: 1px solid rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .78); font-size: .875rem; }
+@media (max-width: 63.99rem) {
+  .dt-footer__top { grid-template-columns: 1fr 1fr; }
+  .dt-footer__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 35rem) {
+  .dt-footer__top { gap: 1.75rem 1.25rem; }
+  .dt-footer__top > .dt-footer__col:last-child { grid-column: 1 / -1; }
+  .dt-footer__cta-actions { width: 100%; }
+  .dt-footer__logo img { height: 5rem; }
+}

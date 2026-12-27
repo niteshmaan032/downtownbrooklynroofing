@@ -1,0 +1,536 @@
+/* ==========================================================================
+   Downtown Brooklyn Roofing: section components (homepage, reused on inner pages)
+   Round 2 (Dec 21): its own look, clearly apart from Astoria and Kings Queens.
+     - Hero: navy text panel | framed crew photo (no wash) | form card that
+       overlaps the photo's right edge. The navy panel stops halfway across
+       the photo; the right side of the hero is the light neutral.
+     - Service cards: horizontal (photo left, red rule, text right).
+     - Project cards: photo on top, navy caption block underneath.
+     - Banners and bands: real photo under a navy wash (.dt-photobg).
+   Order on the homepage (never two dark sections touching):
+     hero (navy | soft) · red band · services (soft) · about · 24/7 photo banner ·
+     roofing systems · projects (soft) · process photo band · building types ·
+     reviews (soft) · areas · FAQ (soft) · blog · contact (soft) · footer
+     (photo CTA band + navy)
+
+     1. Hero (homepage, service pages) and page hero (no form)
+     2. Breadcrumbs
+     3. Red trust band
+     4. Services
+     5. About
+     6. Banner with a photo background (24/7 and other CTA banners)
+     7. Roofing systems
+     8. Projects
+     9. Process band (photo background)
+    10. Building types
+    11. Reviews
+    12. Areas
+    13. FAQ
+    14. Blog
+    15. Contact
+   ========================================================================== */
+
+/* 1. Hero -------------------------------------------------------------------
+   <section class="dt-hero">                       (with the estimate form)
+   <section class="dt-hero dt-hero--page">         (inner pages, no form)
+   Grid areas: copy | media | form. Below 1280px the photo moves under the
+   copy; on phones the order is copy, form, photo. */
+.dt-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--dt-navy); color: #fff; }
+.dt-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; grid-template-areas: "copy form" "media form"; align-items: start; gap: 1.25rem 2.25rem; padding-block: 1.75rem 2rem; }
+.dt-hero__copy { grid-area: copy; min-width: 0; }
+.dt-hero__media { position: relative; grid-area: media; aspect-ratio: 16 / 7; }
+.dt-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; border-radius: 14px; object-fit: cover; object-position: 30% 72%; }
+.dt-hero__cap { position: absolute; left: .85rem; bottom: .85rem; display: inline-flex; align-items: center; gap: .45rem; max-width: calc(100% - 1.7rem); padding: .38rem .75rem .38rem .55rem; border-radius: 999px; background: #fff; color: var(--dt-navy); font-size: .8125rem; font-weight: 700; line-height: 1.25; box-shadow: 0 6px 16px -8px rgba(9, 4, 39, .55); }
+.dt-hero__cap svg { flex: none; width: 1rem; height: 1rem; color: var(--dt-red); }
+.dt-hero .dt-quote--hero { grid-area: form; position: relative; z-index: 2; }
+
+.dt-hero__tag { display: inline-flex; align-items: center; gap: .45rem; max-width: 100%; padding: .32rem .85rem .32rem .6rem; border: 1px solid rgba(255, 255, 255, .24); border-radius: 999px; background: rgba(255, 255, 255, .08); font-size: .875rem; font-weight: 600; white-space: nowrap; }
+.dt-hero__tag svg { flex: none; width: 1rem; height: 1rem; color: var(--dt-red-soft); }
+.dt-hero__title { margin-top: .85rem; font-size: clamp(2.2rem, 1.1rem + 2.1vw, 3rem); font-weight: 800; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+.dt-hero__lede { max-width: 37rem; margin-top: .8rem; color: rgba(255, 255, 255, .93); font-size: 1.0625rem; line-height: 1.55; }
+.dt-hero__actions { margin-top: 1.25rem; }
+.dt-hero__actions .dt-btn { padding-inline: 1rem; }
+/* Stat boxes: short and small (Sean, Dec 18) */
+.dt-hero__stats { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.dt-hero__stats li { padding: .38rem .85rem .42rem; border: 1px solid rgba(255, 255, 255, .16); border-top: 3px solid var(--dt-red); border-radius: 6px; background: var(--dt-navy-2); }
+.dt-hero__stats strong { display: block; font-size: 1.1875rem; font-weight: 800; line-height: 1.1; }
+.dt-hero__stats span { display: block; color: rgba(255, 255, 255, .86); font-size: .8125rem; line-height: 1.35; }
+
+.dt-hero .dt-quote--hero { box-shadow: 0 0 0 1px rgba(255, 255, 255, .18), var(--dt-shadow); }
+
+/* Desktop (1280px+): three columns, the photo runs under the form's left edge,
+   navy panel behind the copy and the left half of the photo. */
+@media (min-width: 80rem) {
+  .dt-hero { background: var(--dt-soft); }
+  .dt-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, .7fr) 22.5rem; grid-template-areas: "copy media form"; align-items: center; column-gap: 2.25rem; padding-block: 1.1rem; }
+  .dt-hero__media { align-self: stretch; aspect-ratio: auto; margin-right: -4.75rem; }
+  .dt-hero__media::before { content: ""; position: absolute; z-index: -1; top: -30rem; bottom: -30rem; right: 45%; width: 100vw; background: var(--dt-navy); pointer-events: none; }
+  /* red block peeking out behind the photo's top-left corner */
+  .dt-hero__media::after { content: ""; position: absolute; z-index: -1; left: -.65rem; top: -.65rem; width: 34%; height: 38%; border-radius: 14px; background: var(--dt-red); pointer-events: none; }
+  .dt-hero__img { object-position: 16% 70%; }
+  .dt-hero__actions .dt-btn { padding-inline: .65rem; }
+  .dt-hero .dt-quote--hero { box-shadow: var(--dt-shadow); }
+}
+@media (min-width: 90rem) {
+  .dt-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, .86fr) 23rem; }
+  .dt-hero__actions .dt-btn { padding-inline: 1rem; }
+}
+@media (max-width: 63.99rem) {
+  .dt-hero__inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "form" "media"; padding-block: 1.5rem 1.75rem; }
+  .dt-hero .dt-quote--hero { width: 100%; max-width: 34rem; }
+  .dt-hero__media { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 47.99rem) {
+  .dt-hero__inner { gap: 1.1rem; padding-block: 1.1rem 1.4rem; }
+  .dt-hero__tag { padding-inline: .5rem .7rem; font-size: min(.8125rem, 3.4vw); }
+  .dt-hero__lede { font-size: 1.0313rem; }
+  .dt-hero__media { aspect-ratio: 4 / 3; }
+  .dt-hero__img { object-position: 24% 70%; }
+  .dt-hero__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; margin-top: .9rem; }
+  .dt-hero__stats li { padding: .35rem .5rem .4rem; }
+  .dt-hero__stats strong { font-size: 1.0625rem; }
+  .dt-hero__stats span { font-size: .75rem; }
+}
+
+/* Page hero (inner pages without a form): copy | photo. Taller photo, same
+   navy panel and red corner. Add .dt-hero--tall for a full above-the-fold
+   photo hero (About, service pages without the form). */
+.dt-hero--page .dt-hero__inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "media"; }
+.dt-hero--page .dt-hero__copy { max-width: 46rem; }
+@media (min-width: 64rem) {
+  .dt-hero--page { background: var(--dt-soft); }
+  .dt-hero--page .dt-hero__inner { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-areas: "copy media"; align-items: center; column-gap: clamp(2rem, 4vw, 3.5rem); padding-block: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
+  .dt-hero--page .dt-hero__media { align-self: stretch; aspect-ratio: auto; min-height: 20rem; margin-right: 0; }
+  .dt-hero--page .dt-hero__media::before { content: ""; position: absolute; z-index: -1; top: -30rem; bottom: -30rem; right: 50%; width: 100vw; background: var(--dt-navy); pointer-events: none; }
+  .dt-hero--page .dt-hero__media::after { content: ""; position: absolute; z-index: -1; left: -.65rem; top: -.65rem; width: 34%; height: 38%; border-radius: 14px; background: var(--dt-red); pointer-events: none; }
+  .dt-hero--tall .dt-hero__inner { min-height: min(32rem, calc(100vh - 7.5rem)); }
+}
+
+/* 2. Breadcrumbs (inner-page heroes, on navy) -------------------------------- */
+.dt-crumbs { margin-bottom: .8rem; font-size: .875rem; font-weight: 500; }
+.dt-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; }
+.dt-crumbs li { display: inline-flex; align-items: center; gap: .5rem; color: rgba(255, 255, 255, .86); }
+.dt-crumbs li + li::before { content: ""; width: .4rem; height: .4rem; border-top: 2px solid var(--dt-red-soft); border-right: 2px solid var(--dt-red-soft); transform: rotate(45deg); }
+.dt-crumbs a { color: #fff; font-weight: 600; transition: color .18s; }
+.dt-crumbs a:hover { color: var(--dt-red-soft); }
+
+/* 3. Red trust band ---------------------------------------------------------- */
+.dt-band { background: var(--dt-red); color: #fff; }
+.dt-band__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dt-band__list li { display: flex; align-items: center; gap: .85rem; padding: 1rem 1.25rem; }
+.dt-band__list li:first-child { padding-left: 0; }
+.dt-band__list li + li { border-left: 1px solid rgba(255, 255, 255, .3); }
+.dt-band__icon { display: grid; place-items: center; flex: none; width: 2.6rem; height: 2.6rem; border: 2px solid rgba(255, 255, 255, .75); border-radius: var(--dt-radius-sm); }
+.dt-band__icon svg { width: 1.25rem; height: 1.25rem; }
+.dt-band__list strong { display: block; font-size: 1.0625rem; line-height: 1.25; }
+.dt-band__list span:not(.dt-band__icon) { display: block; font-size: .9063rem; line-height: 1.4; }
+@media (max-width: 63.99rem) {
+  .dt-band__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dt-band__list li:nth-child(odd) { padding-left: 0; }
+  .dt-band__list li:nth-child(3) { border-left: 0; }
+  .dt-band__list li:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .3); }
+}
+@media (max-width: 30rem) {
+  .dt-band__list li { gap: .55rem; padding: .8rem .55rem; }
+  .dt-band__icon { width: 2.2rem; height: 2.2rem; }
+  .dt-band__list strong { font-size: .9375rem; }
+  .dt-band__list span:not(.dt-band__icon) { display: none; }
+}
+
+/* 4. Services: horizontal cards (photo left, red rule, text right) -------------
+   Only the name (link) and the red Free Estimate button are clickable. */
+.dt-svc__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 1rem; }
+.dt-svc__card { display: grid; grid-template-columns: clamp(11rem, 16vw, 15rem) minmax(0, 1fr); overflow: hidden; border: 1px solid var(--dt-line); border-radius: var(--dt-radius); background: #fff; transition: border-color .2s, box-shadow .2s; }
+.dt-svc__card:hover { border-color: #B9B7CC; box-shadow: 0 14px 30px -22px rgba(9, 4, 39, .55); }
+.dt-svc__media { position: relative; min-height: 12rem; overflow: hidden; background: var(--dt-navy); }
+.dt-svc__media img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform .5s ease; }
+.dt-svc__card:hover .dt-svc__media img { transform: scale(1.04); }
+.dt-svc__icon { position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-bottom-right-radius: var(--dt-radius); background: var(--dt-navy); color: #fff; }
+.dt-svc__icon svg { width: 1.3rem; height: 1.3rem; }
+.dt-svc__body { display: flex; flex-direction: column; align-items: flex-start; padding: 1.05rem 1.3rem 1.15rem; border-left: 4px solid var(--dt-red); }
+.dt-svc__name { font-size: 1.25rem; font-weight: 800; line-height: 1.25; letter-spacing: -.015em; }
+.dt-svc__body > p { margin-top: .3rem; font-size: .9688rem; line-height: 1.5; }
+.dt-svc__body .dt-ticks { gap: .25rem; margin-block: .55rem .85rem; font-size: .9375rem; }
+.dt-svc__body .dt-ticks li { white-space: nowrap; }
+.dt-svc__body .dt-btn { margin-top: auto; }
+.dt-svc__more { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1rem; padding: .8rem .9rem .8rem 1.1rem; border-radius: var(--dt-radius); background: var(--dt-navy); color: #fff; }
+.dt-svc__more-label { font-weight: 800; }
+.dt-svc__chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.dt-svc__chips a { display: inline-block; padding: .35rem .75rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; font-size: .9063rem; font-weight: 600; transition: border-color .18s, background-color .18s; }
+.dt-svc__chips a:hover { border-color: var(--dt-red); background: var(--dt-red); }
+.dt-svc__more .dt-btn { margin-left: auto; }
+/* Under 1200px the cards stack the photo on top */
+@media (max-width: 74.99rem) {
+  .dt-svc__card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .dt-svc__media { min-height: 0; aspect-ratio: 16 / 8; }
+  .dt-svc__body { border-top: 4px solid var(--dt-red); border-left: 0; }
+}
+@media (max-width: 47.99rem) {
+  .dt-svc__grid { display: flex; gap: .85rem; overflow-x: auto; margin-inline: calc(var(--dt-gutter) * -1); padding: 0 var(--dt-gutter) .25rem; scroll-snap-type: x mandatory; scroll-padding-inline: var(--dt-gutter); scrollbar-width: none; }
+  .dt-svc__grid::-webkit-scrollbar { display: none; }
+  .dt-svc__card { flex: 0 0 82%; scroll-snap-align: start; }
+  .dt-svc__media { aspect-ratio: 16 / 8.5; }
+  .dt-svc__body { padding: .9rem 1rem 1rem; }
+  .dt-svc__name { font-size: 1.1875rem; }
+  .dt-svc__body .dt-ticks { margin-block: .5rem .75rem; }
+  .dt-swipe--svc { display: flex; }
+  .dt-svc__more .dt-btn { width: 100%; margin-left: 0; }
+}
+@media (max-width: 23rem) { .dt-svc__body .dt-ticks { font-size: .875rem; } }
+
+/* 5. About: photo with a red corner bracket and a navy office card ---------- */
+.dt-about__grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: clamp(2rem, 4vw, 4rem); }
+.dt-about__media { position: relative; padding: .75rem 0 2.25rem .75rem; }
+.dt-about__media::before { content: ""; position: absolute; top: 0; left: 0; width: 7rem; height: 7rem; border-top: 4px solid var(--dt-red); border-left: 4px solid var(--dt-red); border-top-left-radius: 16px; }
+.dt-about__photo { position: relative; overflow: hidden; border-radius: var(--dt-radius); }
+.dt-about__photo img { width: 100%; aspect-ratio: 4 / 3.2; object-fit: cover; object-position: 62% 62%; }
+.dt-about__card { position: absolute; right: 1.25rem; bottom: 0; z-index: 1; display: flex; align-items: center; gap: 1rem; max-width: 24rem; padding: .95rem 1.2rem; border-radius: var(--dt-radius); background: var(--dt-navy); color: #fff; box-shadow: var(--dt-shadow); }
+.dt-about__card strong { flex: none; color: #fff; font-size: 2.4rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.dt-about__card strong span { color: var(--dt-red-soft); }
+.dt-about__card p { padding-left: 1rem; border-left: 1px solid rgba(255, 255, 255, .25); font-size: .9063rem; line-height: 1.4; }
+.dt-about__card b { display: block; font-size: 1rem; }
+.dt-about__body > p:not(.dt-eyebrow):not(.dt-lede) { margin-top: .75rem; }
+.dt-about__feats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; margin-top: 1.35rem; }
+.dt-about__feats li { display: flex; align-items: flex-start; gap: .8rem; }
+.dt-about__feats .dt-iconbox { width: 2.6rem; height: 2.6rem; }
+.dt-about__feats .dt-iconbox svg { width: 1.25rem; height: 1.25rem; }
+.dt-about__feats h3 { font-size: 1.0625rem; font-weight: 800; line-height: 1.3; }
+.dt-about__feats p { margin-top: .1rem; font-size: .9375rem; line-height: 1.5; }
+.dt-about__actions { margin-top: 1.5rem; }
+@media (max-width: 63.99rem) { .dt-about__grid { grid-template-columns: 1fr; } .dt-about__media { max-width: 40rem; } }
+@media (max-width: 35rem) {
+  .dt-about__media { padding: .6rem 0 0 .6rem; }
+  .dt-about__media::before { width: 4.5rem; height: 4.5rem; border-width: 3px; }
+  .dt-about__card { position: relative; right: auto; max-width: none; margin: -1.5rem .75rem 0; }
+  .dt-about__card strong { font-size: 2rem; }
+  .dt-about__feats { grid-template-columns: 1fr; gap: .8rem; }
+}
+
+/* 6. Banner with a photo background ----------------------------------------
+   <section class="dt-photobg dt-banner"> + <img class="dt-photobg__img">.
+   Optional: .dt-banner__icon (round red icon on the left),
+   .dt-banner__skyline (the logo's skyline in solid navy along the bottom),
+   .dt-banner--center (centered copy and buttons). */
+.dt-banner { --dt-shade: .8; }
+.dt-banner__inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.5rem 2.5rem; padding-block: clamp(2.25rem, 1.75rem + 2vw, 3.5rem); }
+.dt-banner__inner:has(> .dt-banner__icon) { grid-template-columns: auto minmax(0, 1fr) auto; }
+.dt-banner__icon { display: grid; place-items: center; width: 4.25rem; height: 4.25rem; border-radius: 50%; background: var(--dt-red); color: #fff; box-shadow: 0 0 0 8px rgba(214, 40, 40, .25); }
+.dt-banner__icon svg { width: 2rem; height: 2rem; }
+.dt-banner__title { max-width: 44rem; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); font-weight: 800; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+.dt-banner__text { max-width: 40rem; margin-top: .5rem; color: rgba(255, 255, 255, .92); }
+.dt-banner__skyline { position: absolute; left: 0; bottom: 0; z-index: 0; width: 100%; height: 6.5rem; color: var(--dt-navy); fill: currentColor; stroke: none; opacity: .85; pointer-events: none; }
+.dt-banner--center .dt-banner__inner { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+.dt-banner--center .dt-banner__title, .dt-banner--center .dt-banner__text { margin-inline: auto; }
+@media (max-width: 63.99rem) {
+  .dt-banner__inner, .dt-banner__inner:has(> .dt-banner__icon) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 47.99rem) {
+  .dt-banner__icon { width: 3.4rem; height: 3.4rem; }
+  .dt-banner__icon svg { width: 1.6rem; height: 1.6rem; }
+  .dt-banner__skyline { height: 4.5rem; }
+}
+
+/* 7. Roofing systems: photo left, four system cards right ------------------- */
+.dt-systems__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; gap: clamp(1.5rem, 4vw, 3.5rem); }
+.dt-systems__photo { position: relative; overflow: hidden; min-height: 25rem; border-radius: var(--dt-radius); background: var(--dt-navy); }
+.dt-systems__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 35%; }
+.dt-systems__photo figcaption { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; padding: .85rem 1.05rem; border-left: 4px solid var(--dt-red); border-radius: var(--dt-radius-sm); background: rgba(255, 255, 255, .95); font-size: .9375rem; line-height: 1.45; }
+.dt-systems__list { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-block: 1.15rem 1.3rem; }
+.dt-systems__list li { display: flex; flex-direction: column; align-items: flex-start; padding: 1rem 1.1rem 1.05rem; border: 1px solid var(--dt-line); border-radius: var(--dt-radius); }
+.dt-systems__type { padding: .15rem .5rem; border-radius: 5px; background: var(--dt-navy-tint); color: var(--dt-navy); font-size: .8125rem; font-weight: 700; }
+.dt-systems__list h3 { margin-top: .5rem; font-size: 1.1563rem; font-weight: 800; }
+.dt-systems__list p { margin-top: .25rem; font-size: .9688rem; line-height: 1.5; }
+@media (max-width: 63.99rem) {
+  .dt-systems__grid { grid-template-columns: minmax(0, 1fr); }
+  .dt-systems__photo { min-height: 0; aspect-ratio: 16 / 10; order: 2; }
+}
+@media (max-width: 35rem) {
+  .dt-systems__list { grid-template-columns: 1fr; gap: .6rem; }
+  .dt-systems__photo { aspect-ratio: 4 / 3.4; }
+}
+
+/* 8. Projects: photo on top, navy caption block underneath ----------------------
+   Card is an <a class="dt-proj"> (links to projects.html) or, on the projects
+   page, an <article class="dt-proj"> without .dt-proj__go. */
+.dt-proj__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.dt-proj { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--dt-radius); background: var(--dt-navy); color: #fff; }
+.dt-proj__media { position: relative; overflow: hidden; aspect-ratio: 1 / .92; background: var(--dt-navy-2); }
+.dt-proj__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+a.dt-proj:hover .dt-proj__media img { transform: scale(1.05); }
+.dt-proj__body { position: relative; display: grid; flex: 1; align-content: start; gap: .3rem; padding: .9rem 1.1rem 1rem; border-top: 3px solid var(--dt-red); }
+.dt-proj__tag { display: inline-flex; align-items: center; gap: .45rem; color: var(--dt-red-soft); font-size: .8125rem; font-weight: 700; line-height: 1.3; }
+.dt-proj__tag::before { content: ""; width: .45rem; height: .45rem; margin-top: .2rem; border-top: 2px solid currentColor; border-left: 2px solid currentColor; transform: rotate(45deg); }
+.dt-proj__title { font-size: 1.125rem; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; transition: color .18s; }
+.dt-proj__text { color: rgba(255, 255, 255, .84); font-size: .9063rem; line-height: 1.45; }
+.dt-proj__go { position: absolute; right: 1rem; top: -1.45rem; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fff; color: var(--dt-navy); box-shadow: 0 6px 16px -6px rgba(9, 4, 39, .6); transition: background-color .18s, color .18s; }
+.dt-proj__go svg { width: 1.1rem; height: 1.1rem; transform: rotate(-45deg); transition: transform .18s; }
+a.dt-proj:hover .dt-proj__go { background: var(--dt-red); color: #fff; }
+a.dt-proj:hover .dt-proj__go svg { transform: rotate(0); }
+a.dt-proj:hover .dt-proj__title { color: var(--dt-red-soft); }
+@media (max-width: 63.99rem) { .dt-proj__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 47.99rem) {
+  .dt-proj__grid--swipe { display: flex; gap: .85rem; overflow-x: auto; margin-inline: calc(var(--dt-gutter) * -1); padding: 0 var(--dt-gutter) .25rem; scroll-snap-type: x mandatory; scroll-padding-inline: var(--dt-gutter); scrollbar-width: none; }
+  .dt-proj__grid--swipe::-webkit-scrollbar { display: none; }
+  .dt-proj__grid--swipe > .dt-proj { flex: 0 0 72%; scroll-snap-align: start; }
+  .dt-swipe--proj { display: flex; }
+}
+
+/* 9. Process band (photo under a navy wash): four steps joined by a dashed line */
+.dt-steps { --dt-shade: .86; }
+.dt-steps .dt-photobg__img { object-position: 50% 60%; }
+.dt-steps__text { color: rgba(255, 255, 255, .9); }
+.dt-steps__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.dt-steps__list li { position: relative; padding: 1.2rem 1.2rem 1.3rem; border: 1px solid rgba(255, 255, 255, .14); border-radius: var(--dt-radius); background: rgba(23, 18, 74, .78); }
+.dt-steps__list li:not(:last-child)::after { content: ""; position: absolute; top: 2.5rem; left: 4.4rem; right: -1rem; border-top: 2px dashed rgba(255, 255, 255, .3); }
+.dt-steps__n { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--dt-red); font-size: 1.0625rem; font-weight: 800; }
+.dt-steps__list h3 { margin-top: .8rem; font-size: 1.125rem; font-weight: 800; }
+.dt-steps__list p { margin-top: .3rem; color: rgba(255, 255, 255, .9); font-size: .9688rem; line-height: 1.5; }
+@media (max-width: 63.99rem) {
+  .dt-steps__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dt-steps__list li::after { display: none; }
+}
+@media (max-width: 35rem) {
+  .dt-steps__list { grid-template-columns: 1fr; gap: .55rem; }
+  .dt-steps__list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 .9rem; padding: 1rem; }
+  .dt-steps__n { grid-row: span 2; }
+  .dt-steps__list h3 { margin-top: 0; }
+}
+
+/* 10. Building types --------------------------------------------------------------- */
+.dt-types__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.dt-types__card { display: flex; flex-direction: column; padding: 1.25rem 1.2rem 1.1rem; border: 1px solid var(--dt-line); border-radius: var(--dt-radius); background: var(--dt-soft); }
+.dt-types__card h3 { margin-top: .85rem; font-size: 1.125rem; font-weight: 800; line-height: 1.3; }
+.dt-types__card p { margin-top: .3rem; font-size: .9688rem; line-height: 1.5; }
+.dt-types__card .dt-types__roof { margin-top: auto; padding-top: .8rem; font-size: .875rem; }
+.dt-types__roof span { display: block; padding-top: .7rem; border-top: 1px dashed #BDBCCB; }
+.dt-types__roof b { display: block; color: var(--dt-red); }
+@media (max-width: 63.99rem) { .dt-types__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 35rem) {
+  .dt-types__grid { grid-template-columns: 1fr; gap: .6rem; }
+  .dt-types__card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 .9rem; padding: 1rem; }
+  .dt-types__card .dt-iconbox { grid-row: span 3; width: 2.6rem; height: 2.6rem; }
+  .dt-types__card h3 { margin-top: 0; }
+  .dt-types__card .dt-types__roof { padding-top: .5rem; }
+  .dt-types__roof span { padding-top: .5rem; }
+}
+
+/* 11. Reviews: heading left, Google card right -------------------------------------- */
+.dt-reviews__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 31rem); align-items: center; gap: 1.25rem 4rem; }
+.dt-gcard { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .9rem 1.2rem; padding: 1.35rem 1.5rem; border: 1px solid var(--dt-line); border-radius: var(--dt-radius); background: #fff; }
+.dt-gcard__logo { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: var(--dt-soft); }
+.dt-gcard__logo svg { width: 2rem; height: 2rem; }
+.dt-gcard__rating { font-size: 1.4rem; font-weight: 800; line-height: 1.2; }
+.dt-gcard__text { margin-top: .15rem; font-size: .9375rem; line-height: 1.45; }
+.dt-gcard .dt-btn { grid-column: 1 / -1; justify-self: start; }
+@media (max-width: 63.99rem) { .dt-reviews__grid { grid-template-columns: 1fr; } }
+@media (max-width: 30rem) {
+  .dt-gcard { padding: 1.1rem; }
+  .dt-gcard__rating { font-size: 1.25rem; }
+  .dt-gcard .dt-btn { justify-self: stretch; }
+}
+
+/* 12. Areas: copy left, neighborhood tiles right ----------------------------------- */
+.dt-areas__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); }
+.dt-areas__copy > p:not(.dt-eyebrow) { margin-top: .75rem; }
+.dt-areas__copy .dt-btn { margin-top: 1.25rem; }
+.dt-areas__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+.dt-areas__list a { display: flex; align-items: center; gap: .55rem; height: 100%; padding: .75rem .85rem; border: 1px solid var(--dt-line); border-radius: var(--dt-radius-sm); background: var(--dt-soft); font-size: .9688rem; font-weight: 700; line-height: 1.3; transition: border-color .18s, background-color .18s, color .18s; }
+.dt-areas__list a:hover { border-color: var(--dt-red); background: #fff; color: var(--dt-red); }
+.dt-areas__list svg { flex: none; width: 1.15rem; height: 1.15rem; color: var(--dt-red); }
+.dt-areas__list small { display: block; margin-top: .1rem; font-size: .8125rem; font-weight: 500; }
+.dt-areas__home a { border-color: var(--dt-navy); background: var(--dt-navy); color: #fff; }
+.dt-areas__home a:hover { border-color: var(--dt-navy-2); background: var(--dt-navy-2); color: #fff; }
+.dt-areas__all a { border-color: var(--dt-red); background: var(--dt-red); color: #fff; }
+.dt-areas__all a:hover { border-color: var(--dt-red-dark); background: var(--dt-red-dark); color: #fff; }
+.dt-areas__home svg, .dt-areas__all svg { color: #fff; }
+@media (max-width: 63.99rem) { .dt-areas__grid { grid-template-columns: 1fr; } }
+@media (max-width: 35rem) { .dt-areas__list { grid-template-columns: 1fr 1fr; } }
+
+/* 13. FAQ: intro left (not sticky, Sean Dec 18), accordion right -------------------- */
+.dt-faq__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 1.5rem 4rem; }
+.dt-faq__help { display: flex; align-items: center; gap: .9rem; margin-top: 1.25rem; padding: 1rem 1.1rem; border: 1px solid var(--dt-line); border-radius: var(--dt-radius); background: #fff; }
+.dt-faq__help strong { display: block; }
+.dt-faq__help span:not(.dt-iconbox) { display: block; font-size: .9375rem; }
+.dt-faq__actions { margin-top: 1rem; }
+.dt-faq__list { display: grid; gap: .55rem; }
+.dt-faq__list details { border: 1px solid var(--dt-line); border-radius: var(--dt-radius); background: #fff; }
+.dt-faq__list details[open] { border-color: var(--dt-navy); box-shadow: inset 4px 0 0 var(--dt-red); }
+.dt-faq__list summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1rem .9rem 1.2rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; list-style: none; cursor: pointer; transition: color .18s; }
+.dt-faq__list summary::-webkit-details-marker { display: none; }
+.dt-faq__list summary:hover { color: var(--dt-red); }
+.dt-faq__icon { position: relative; flex: none; width: 2rem; height: 2rem; border-radius: 6px; background: var(--dt-navy); }
+.dt-faq__icon::before, .dt-faq__icon::after { content: ""; position: absolute; top: 50%; left: 50%; width: .8rem; height: 2px; background: #fff; transform: translate(-50%, -50%); }
+.dt-faq__icon::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .2s; }
+.dt-faq__list details[open] .dt-faq__icon { background: var(--dt-red); }
+.dt-faq__list details[open] .dt-faq__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+.dt-faq__list details p { padding: 0 1.2rem 1.1rem; }
+.dt-faq__list details a { color: var(--dt-red); font-weight: 700; transition: color .18s; }
+.dt-faq__list details a:hover { color: var(--dt-red-dark); }
+@media (max-width: 63.99rem) { .dt-faq__grid { grid-template-columns: 1fr; } }
+
+/* 14. Blog: three real posts from the old site (live links) ------------------------- */
+.dt-blog__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.dt-blog__card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--dt-line); border-radius: var(--dt-radius); background: #fff; }
+.dt-blog__img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.dt-blog__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 1rem 1.15rem 1.15rem; }
+.dt-blog__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; font-size: .875rem; font-weight: 600; }
+.dt-blog__topic { padding: .12rem .5rem; border-radius: 5px; background: var(--dt-navy-tint); color: var(--dt-navy); font-weight: 700; }
+.dt-blog__date { display: inline-flex; align-items: center; gap: .35rem; }
+.dt-blog__date svg { width: 1rem; height: 1rem; color: var(--dt-red); }
+.dt-blog__body h3 { margin-top: .55rem; font-size: 1.125rem; font-weight: 800; line-height: 1.35; }
+.dt-blog__body h3 a { transition: color .18s; }
+.dt-blog__body h3 a:hover { color: var(--dt-red); }
+.dt-blog__body > p:not(.dt-blog__meta) { margin-top: .4rem; font-size: .9375rem; line-height: 1.55; }
+.dt-blog__body .dt-more { margin-top: auto; padding-top: .85rem; }
+@media (max-width: 63.99rem) {
+  .dt-blog__grid { display: flex; gap: .85rem; overflow-x: auto; margin-inline: calc(var(--dt-gutter) * -1); padding: 0 var(--dt-gutter) .25rem; scroll-snap-type: x mandatory; scroll-padding-inline: var(--dt-gutter); scrollbar-width: none; }
+  .dt-blog__grid::-webkit-scrollbar { display: none; }
+  .dt-blog__card { flex: 0 0 min(84%, 22rem); scroll-snap-align: start; }
+  .dt-swipe--blog { display: flex; }
+}
+
+/* 15. Contact: navy panel with Call, Hours, Address and the map LEFT, form RIGHT
+   (desktop). On phones the form comes first. The form's heading sits level with
+   "Get in Touch" (top-aligned, Sean Dec 18). */
+.dt-contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 1.25rem; }
+.dt-contact__info { display: flex; flex-direction: column; padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); border-radius: var(--dt-radius); background: var(--dt-navy); color: #fff; }
+.dt-contact__title { font-size: clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -.025em; }
+.dt-contact__lede { margin-top: .45rem; color: rgba(255, 255, 255, .9); }
+.dt-contact__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-top: 1.1rem; }
+.dt-contact__tiles li { display: grid; align-content: start; gap: .15rem; padding: .85rem .9rem; border: 1px solid rgba(255, 255, 255, .15); border-radius: var(--dt-radius-sm); background: var(--dt-navy-2); }
+.dt-contact__tiles svg { width: 1.25rem; height: 1.25rem; margin-bottom: .2rem; color: var(--dt-red-soft); }
+.dt-contact__tiles strong { font-size: 1rem; }
+.dt-contact__tiles a, .dt-contact__tiles span { color: rgba(255, 255, 255, .92); font-size: .9375rem; line-height: 1.4; }
+.dt-contact__tiles a { font-weight: 600; transition: color .18s; }
+.dt-contact__tiles a:hover { color: var(--dt-red-soft); }
+/* Tall enough (Sean: 380px+) that Google shows the place card on the map */
+.dt-contact__map { flex: 1; overflow: hidden; min-height: 25rem; margin-top: 1rem; border-radius: var(--dt-radius-sm); background: rgba(255, 255, 255, .08); }
+.dt-contact__map iframe { display: block; width: 100%; height: 100%; min-height: 25rem; border: 0; }
+.dt-quote--contact { display: flex; flex-direction: column; border: 1px solid var(--dt-line); box-shadow: none; }
+.dt-quote--contact .dt-quote__head { padding: .95rem clamp(1.25rem, 1rem + 1vw, 1.75rem) .85rem; }
+.dt-quote--contact .dt-quote__title { font-size: clamp(1.5rem, 1.2rem + .9vw, 1.875rem); }
+.dt-quote--contact .dt-quote__body { display: flex; flex: 1; flex-direction: column; padding: 1.1rem clamp(1.25rem, 1rem + 1vw, 1.75rem) clamp(1.25rem, 1rem + 1vw, 1.75rem); }
+.dt-quote--contact .dt-form, .dt-quote--contact .dt-form__row { gap: .95rem; }
+.dt-quote--contact .dt-field__input { min-height: 3.1rem; }
+.dt-quote--contact .dt-field__input--area { height: 8rem; }
+.dt-quote--contact .dt-btn--block { min-height: 3.3rem; }
+/* What happens next: a real sequence, so it's numbered */
+.dt-next { margin-top: auto; padding-top: 1.25rem; }
+.dt-next__title { padding-top: 1.1rem; border-top: 1px solid var(--dt-line); font-size: 1rem; font-weight: 800; }
+.dt-next ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: .7rem; }
+.dt-next li { display: flex; align-items: flex-start; gap: .55rem; font-size: .9063rem; line-height: 1.4; }
+.dt-next li b { display: grid; place-items: center; flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--dt-navy); color: #fff; font-size: .8125rem; }
+@media (min-width: 64rem) { .dt-contact__info { order: -1; } }
+@media (max-width: 63.99rem) { .dt-contact__grid { grid-template-columns: 1fr; } }
+@media (max-width: 40rem) {
+  .dt-contact__tiles { grid-template-columns: 1fr; }
+  .dt-contact__tiles li { grid-template-columns: auto minmax(0, 1fr); gap: 0 .7rem; }
+  .dt-contact__tiles svg { grid-row: span 2; margin: .15rem 0 0; }
+  .dt-next ol { grid-template-columns: 1fr; gap: .5rem; }
+}
+
+/* ==========================================================================
+   Dec 21, round 4 (Nitesh): every hero uses its photo as the BACKGROUND, and
+   every service card uses the floating-panel layout. These rules override
+   the hero (1) and service card (4) rules above.
+   ========================================================================== */
+
+/* 1b. Hero with a background photo ----------------------------------------
+   <section class="dt-hero dt-hero--bg"> (homepage, Flat Roofing, Contact:
+   with the form) or <section class="dt-hero dt-hero--page dt-hero--bg">
+   (inner pages, no form). The figure covers the whole hero; a navy fade on
+   the left keeps the text readable. Per-page photo crop with custom
+   properties on the section: --dt-hero-pos (phones/tablets) and
+   --dt-hero-pos-wide (1280px+). Wider form: --dt-hero-form (Contact). */
+.dt-hero.dt-hero--bg { background: var(--dt-navy); }
+.dt-hero.dt-hero--bg .dt-hero__inner { position: static; grid-template-columns: minmax(0, 1fr) var(--dt-hero-form, 23rem); grid-template-areas: "copy form"; align-items: center; }
+.dt-hero--bg .dt-hero__copy { position: relative; z-index: 1; max-width: 35rem; }
+.dt-hero--bg .dt-quote--hero { z-index: 2; }
+.dt-hero.dt-hero--bg .dt-hero__media { position: absolute; inset: 0; z-index: 0; grid-area: auto; min-height: 0; margin: 0; aspect-ratio: auto; }
+.dt-hero.dt-hero--bg .dt-hero__media::before { content: none; }
+.dt-hero.dt-hero--bg .dt-hero__media::after { content: ""; position: absolute; inset: 0; z-index: 1; width: auto; height: auto; border-radius: 0; background: linear-gradient(90deg, rgba(9, 4, 39, .9) 0%, rgba(9, 4, 39, .76) 42%, rgba(9, 4, 39, .4) 72%, rgba(9, 4, 39, .3) 100%); pointer-events: none; }
+.dt-hero.dt-hero--bg .dt-hero__img { inset: 0; width: 100%; border-radius: 0; object-position: var(--dt-hero-pos, 50% 60%); }
+.dt-hero--bg .dt-hero__cap { display: none; }
+.dt-hero--bg .dt-hero__stats li { background: rgba(23, 18, 74, .82); }
+/* Inner-page heroes (no form): one column of text over the photo */
+.dt-hero.dt-hero--bg.dt-hero--page .dt-hero__inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy"; }
+.dt-hero--bg.dt-hero--page .dt-hero__copy { max-width: 40rem; }
+@media (min-width: 64rem) {
+  .dt-hero.dt-hero--bg.dt-hero--page .dt-hero__inner { min-height: 27rem; padding-block: 2.25rem; }
+  .dt-hero.dt-hero--bg.dt-hero--tall .dt-hero__inner { min-height: min(34rem, calc(100vh - 7.5rem)); }
+}
+/* 1280px+: solid navy behind the text, the photo opens up toward the right */
+@media (min-width: 80rem) {
+  .dt-hero.dt-hero--bg .dt-hero__inner { grid-template-columns: minmax(0, 1fr) var(--dt-hero-form, 22.5rem); padding-block: 1.1rem; }
+  .dt-hero.dt-hero--bg .dt-hero__img { left: 30%; width: 70%; object-position: var(--dt-hero-pos-wide, var(--dt-hero-pos, 50% 60%)); }
+  .dt-hero.dt-hero--bg .dt-hero__media::after { background:
+      linear-gradient(90deg, var(--dt-navy) 0%, var(--dt-navy) 30%, rgba(9, 4, 39, .7) 37%, rgba(9, 4, 39, .22) 50%, rgba(9, 4, 39, .1) 70%, rgba(9, 4, 39, .35) 100%),
+      linear-gradient(0deg, rgba(9, 4, 39, .45) 0%, rgba(9, 4, 39, 0) 30%); }
+  .dt-hero--bg .dt-quote--hero { box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .6); }
+  .dt-hero.dt-hero--bg.dt-hero--page .dt-hero__inner { padding-block: 2.5rem; }
+  .dt-hero.dt-hero--bg.dt-hero--page .dt-hero__img { left: 34%; width: 66%; }
+  .dt-hero.dt-hero--bg.dt-hero--page .dt-hero__media::after { background:
+      linear-gradient(90deg, var(--dt-navy) 0%, var(--dt-navy) 34%, rgba(9, 4, 39, .78) 44%, rgba(9, 4, 39, .32) 60%, rgba(9, 4, 39, .12) 80%, rgba(9, 4, 39, .25) 100%),
+      linear-gradient(0deg, rgba(9, 4, 39, .4) 0%, rgba(9, 4, 39, 0) 30%); }
+}
+@media (min-width: 90rem) {
+  .dt-hero.dt-hero--bg .dt-hero__inner { grid-template-columns: minmax(0, 1fr) var(--dt-hero-form, 23rem); }
+  .dt-hero.dt-hero--bg.dt-hero--page .dt-hero__inner { grid-template-columns: minmax(0, 1fr); }
+}
+/* Phones and small tablets: text first, then the form. The photo sits behind
+   the top of the hero and fades into navy before the form. */
+@media (max-width: 63.99rem) {
+  .dt-hero.dt-hero--bg .dt-hero__inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "form"; }
+  .dt-hero.dt-hero--bg.dt-hero--page .dt-hero__inner { grid-template-areas: "copy"; padding-block: 2rem 2.25rem; }
+  .dt-hero--bg .dt-hero__copy { max-width: 40rem; }
+  .dt-hero.dt-hero--bg .dt-hero__media { bottom: auto; height: 40rem; }
+  .dt-hero.dt-hero--bg .dt-hero__media::after { background: linear-gradient(180deg, rgba(9, 4, 39, .58) 0%, rgba(9, 4, 39, .7) 45%, rgba(9, 4, 39, .86) 75%, var(--dt-navy) 100%); }
+  .dt-hero.dt-hero--bg.dt-hero--page .dt-hero__media { bottom: 0; height: auto; }
+  .dt-hero.dt-hero--bg.dt-hero--page .dt-hero__media::after { background: linear-gradient(180deg, rgba(9, 4, 39, .6) 0%, rgba(9, 4, 39, .74) 55%, rgba(9, 4, 39, .9) 100%); }
+}
+@media (max-width: 47.99rem) {
+  .dt-hero.dt-hero--bg .dt-hero__media { height: 34rem; }
+  .dt-hero.dt-hero--bg.dt-hero--page .dt-hero__media { height: auto; }
+}
+
+/* 4b. Service cards, every page (Nitesh, Dec 21): photo with a white text panel
+   floating over its bottom edge. <section class="dt-svc dt-svc--float">. Three
+   across on desktop, two on tablets, a swipe row on phones. Only the name and
+   the button are links. */
+.dt-svc--float .dt-svc__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 1.75rem 1.5rem; }
+.dt-svc--float .dt-svc__card { display: flex; flex-direction: column; overflow: visible; border: 0; border-radius: 0; background: none; }
+.dt-svc--float .dt-svc__card:hover { box-shadow: none; }
+.dt-svc--float .dt-svc__media { flex: none; min-height: 0; aspect-ratio: 16 / 10; border-radius: var(--dt-radius); }
+.dt-svc--float .dt-svc__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 4, 39, 0) 55%, rgba(9, 4, 39, .45) 100%); pointer-events: none; }
+.dt-svc--float .dt-svc__icon { left: auto; right: 1rem; top: 1rem; width: 3rem; height: 3rem; border-radius: 50%; background: var(--dt-red); box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .55); }
+.dt-svc--float .dt-svc__icon svg { width: 1.35rem; height: 1.35rem; }
+.dt-svc--float .dt-svc__body { position: relative; z-index: 1; flex: 1; margin: -3.25rem 1rem 0; padding: 1.3rem 1.4rem 1.4rem; border: 0; border-bottom: 4px solid var(--dt-red); border-radius: var(--dt-radius); background: #fff; box-shadow: 0 18px 36px -22px rgba(9, 4, 39, .45); transition: transform .25s ease, box-shadow .25s ease; }
+.dt-svc--float .dt-svc__card:hover .dt-svc__body { transform: translateY(-4px); box-shadow: 0 24px 40px -22px rgba(9, 4, 39, .55); }
+.dt-svc--float .dt-svc__name { font-size: 1.375rem; }
+.dt-svc--float .dt-svc__body > p { margin-top: .4rem; font-size: 1rem; line-height: 1.55; }
+.dt-svc--float .dt-svc__body .dt-ticks { gap: .3rem; margin-block: .7rem 1.05rem; font-size: .9688rem; }
+.dt-svc--float .dt-svc__more { margin-top: 1.75rem; }
+
+@media (max-width: 74.99rem) {
+  .dt-svc--float .dt-svc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dt-svc--float .dt-svc__media { aspect-ratio: 16 / 9; }
+  .dt-svc--float .dt-svc__body { border-top: 0; }
+}
+@media (max-width: 47.99rem) {
+  .dt-svc--float .dt-svc__grid { gap: .9rem; padding-bottom: 1.25rem; }
+  .dt-svc--float .dt-svc__card { flex: 0 0 87%; }
+  .dt-svc--float .dt-svc__media { aspect-ratio: 16 / 10; }
+  .dt-svc--float .dt-svc__body { margin: -2.25rem .5rem 0; padding: 1rem 1rem 1.1rem; }
+  .dt-svc--float .dt-svc__name { font-size: 1.1875rem; }
+  .dt-svc--float .dt-svc__body > p { font-size: .9688rem; }
+  .dt-svc--float .dt-svc__body .dt-ticks { margin-block: .55rem .85rem; font-size: .9375rem; }
+  .dt-svc--float .dt-svc__icon { width: 2.6rem; height: 2.6rem; right: .75rem; top: .75rem; }
+}
+@media (max-width: 23rem) { .dt-svc--float .dt-svc__body .dt-ticks { font-size: .875rem; } }
+
+/* Trustindex Google reviews widget (Dec 24) ---------------------------------
+   <div class="dt-ti"><script src="https://cdn.trustindex.io/loader.js?..."></script></div>
+   Full width under the heading and Google card. Trustindex draws it only on
+   website addresses allowed in the Trustindex account. */
+.dt-ti { grid-column: 1 / -1; order: 1; min-width: 0; }
+.dt-reviews .dt-ti:has([class*="ti-widget"]) { margin-top: .75rem; }

@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Downtown Brooklyn Roofing: blog.html
+   Loads after css/downtown.css and css/downtown-sections.css. Post cards reuse
+   the homepage blog card (.dt-blog__card) in this page's own grid; the hero,
+   banner, reviews, FAQ, and contact blocks are the shared ones. This file adds
+   the topic filter, the featured post (photo, red rule, text, like the
+   homepage service cards), the 12-a-page grid with the numbered square-box
+   pager, and the topic tiles. Prefix dt-bl-. Links never get text decoration: hover = color change.
+
+     1. Topic filter strip
+     2. Featured post
+     3. Post grid + pager
+     4. Topic tiles
+     5. Responsive
+   ========================================================================== */
+
+/* 1. Topic filter strip ---------------------------------------------------------- */
+.dt-bl-topics { border-bottom: 1px solid var(--dt-line); background: #fff; }
+.dt-bl-topics__inner { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; padding-block: .9rem; }
+.dt-bl-topics__label { color: var(--dt-red); font-size: .9375rem; font-weight: 800; white-space: nowrap; }
+.dt-bl-topics__chips { display: flex; flex: 1 1 0; flex-wrap: wrap; gap: .45rem; min-width: 0; }
+.dt-bl-chip {
+  min-height: 2.6rem; padding: .45rem .95rem;
+  border: 1.5px solid var(--dt-line); border-radius: var(--dt-radius-sm); background: #fff; cursor: pointer;
+  color: var(--dt-black); font-size: .9375rem; font-weight: 700; line-height: 1.2; white-space: nowrap;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+.dt-bl-chip:hover { border-color: var(--dt-red); color: var(--dt-red); }
+.dt-bl-chip[aria-pressed="true"] { border-color: var(--dt-navy); background: var(--dt-navy); color: #fff; box-shadow: inset 0 -3px 0 var(--dt-red); }
+.dt-bl-topics__count { font-size: .9375rem; font-weight: 700; white-space: nowrap; }
+.dt-swipe.dt-bl-topics__hint { margin: 0; }
+
+/* 2. Featured post ------------------------------------------------------------------ */
+.dt-bl-featured[hidden] { display: none; }
+.dt-bl-feature { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); overflow: hidden; border: 1px solid var(--dt-line); border-radius: var(--dt-radius); background: #fff; box-shadow: 0 18px 40px -32px rgba(9, 4, 39, .6); }
+.dt-bl-feature__media { position: relative; display: block; overflow: hidden; min-height: 21rem; background: var(--dt-navy); }
+.dt-bl-feature__media img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform .5s ease; }
+.dt-bl-feature:hover .dt-bl-feature__media img { transform: scale(1.03); }
+.dt-bl-feature__flag { position: absolute; left: 1rem; top: 1rem; display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .75rem .35rem .55rem; border-radius: 6px; background: var(--dt-red); color: #fff; font-size: .8125rem; font-weight: 800; }
+.dt-bl-feature__flag svg { width: 1rem; height: 1rem; }
+.dt-bl-feature__body { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .75rem; min-width: 0; padding: clamp(1.25rem, .9rem + 1.5vw, 2.5rem); border-left: 4px solid var(--dt-red); }
+.dt-bl-feature__body .dt-eyebrow { margin-bottom: 0; }
+.dt-bl-feature__title { font-size: clamp(1.5rem, 1.15rem + 1vw, 2.125rem); font-weight: 800; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+.dt-bl-feature__title a { transition: color .18s; }
+.dt-bl-feature__title a:hover { color: var(--dt-red); }
+.dt-bl-feature__text { font-size: 1.0625rem; }
+.dt-bl-feature .dt-btn { margin-top: .35rem; }
+
+/* 3. Post grid + pager ---------------------------------------------------------------- */
+.dt-bl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.dt-bl-grid > [hidden] { display: none; }
+.dt-bl-grid .dt-blog__card { transition: border-color .18s, box-shadow .18s; }
+.dt-bl-grid .dt-blog__card:hover { border-color: #C4C2D6; box-shadow: 0 16px 34px -28px rgba(9, 4, 39, .55); }
+.dt-bl-grid .dt-blog__img { display: block; overflow: hidden; background: var(--dt-navy); }
+.dt-bl-grid .dt-blog__img img { transition: transform .5s ease; }
+.dt-bl-grid .dt-blog__card:hover .dt-blog__img img { transform: scale(1.03); }
+.dt-bl-list .dt-title:focus { outline: none; }
+/* Pager and topic links scroll here; keep the heading clear of the sticky header. */
+.dt-bl-list { scroll-margin-top: calc(5.25rem + 1px); }
+
+/* Pager: twelve posts a page, square number boxes. Current page red, the rest navy outline. */
+.dt-bl-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem; margin-top: 1.5rem; }
+.dt-bl-pager[hidden] { display: none; }
+.dt-bl-pager__list { display: flex; align-items: center; gap: .4rem; }
+.dt-bl-pager__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  min-width: 2.75rem; height: 2.75rem; margin: 0; padding: 0 .5rem;
+  border: 2px solid var(--dt-navy); border-radius: 6px; background: #fff; cursor: pointer;
+  color: var(--dt-navy); font-size: .9688rem; font-weight: 800; line-height: 1;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+.dt-bl-pager__step { padding: 0 .95rem; }
+.dt-bl-pager__btn svg { width: 1rem; height: 1rem; }
+.dt-bl-pager__step--prev svg { transform: rotate(180deg); }
+.dt-bl-pager__btn:hover:not(:disabled):not([aria-current="page"]) { background: var(--dt-navy); color: #fff; }
+.dt-bl-pager__btn[aria-current="page"] { border-color: var(--dt-red); background: var(--dt-red); color: #fff; cursor: default; }
+.dt-bl-pager__btn:disabled { opacity: .35; cursor: not-allowed; }
+.dt-bl-pager__gap { min-width: 1.25rem; font-weight: 700; text-align: center; }
+
+/* 4. Topic tiles -------------------------------------------------------------------------- */
+.dt-bl-cats__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+.dt-bl-cat { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: .25rem 1rem; padding: 1.1rem 1.2rem; border: 1px solid var(--dt-line); border-radius: var(--dt-radius); background: #fff; }
+.dt-bl-cat .dt-iconbox { grid-row: span 3; }
+.dt-bl-cat h3 { font-size: 1.125rem; font-weight: 800; line-height: 1.3; }
+.dt-bl-cat p { font-size: .9375rem; line-height: 1.5; }
+.dt-bl-cat .dt-more { justify-self: start; margin-top: .2rem; font-size: .9375rem; }
+.dt-bl-cat--faq { border-color: var(--dt-navy); background: var(--dt-navy); color: #fff; }
+.dt-bl-cat--faq .dt-iconbox { background: var(--dt-red); }
+.dt-bl-cat--faq .dt-more { color: #fff; }
+.dt-bl-cat--faq .dt-more svg { color: var(--dt-red-soft); }
+.dt-bl-cat--faq .dt-more:hover { color: var(--dt-red-soft); }
+.dt-bl-faq .dt-faq__help { background: var(--dt-soft); }
+
+/* 5. Responsive ----------------------------------------------------------------------------- */
+@media (max-width: 79.99rem) {
+  .dt-bl-cats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 63.99rem) {
+  .dt-bl-feature { grid-template-columns: 1fr; }
+  .dt-bl-feature__media { min-height: 0; aspect-ratio: 16 / 8; }
+  .dt-bl-feature__body { border-top: 4px solid var(--dt-red); border-left: 0; }
+  .dt-bl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dt-bl-topics__count { flex-basis: 100%; }
+}
+@media (max-width: 47.99rem) {
+  /* Topic chips scroll sideways instead of wrapping into rows; the hint says so. */
+  .dt-bl-topics__inner { gap: .55rem; padding-block: .8rem; }
+  .dt-bl-topics__label { flex-basis: 100%; }
+  .dt-bl-topics__chips { flex: none; flex-wrap: nowrap; width: calc(100% + 2 * var(--dt-gutter)); margin-inline: calc(var(--dt-gutter) * -1); padding-inline: var(--dt-gutter); overflow-x: auto; scroll-padding-inline: var(--dt-gutter); scrollbar-width: none; }
+  .dt-bl-topics__chips::-webkit-scrollbar { display: none; }
+  .dt-bl-chip { flex: none; }
+  .dt-swipe.dt-bl-topics__hint { display: flex; flex-basis: 100%; }
+  .dt-bl-topics__count { text-align: center; }
+  .dt-bl-feature__media { aspect-ratio: 16 / 10; }
+  .dt-bl-feature__body { gap: .6rem; padding: 1.1rem 1rem 1.2rem; }
+  .dt-bl-feature .dt-btn { width: 100%; }
+  /* Posts stack as compact rows (photo left, topic, date, and title right), twelve a page with the
+     pager, so a page of posts isn't twelve screens long. The excerpt shows from 768px up. */
+  .dt-bl-grid { grid-template-columns: 1fr; gap: .6rem; }
+  .dt-bl-grid .dt-blog__card { flex-direction: row; align-items: stretch; }
+  .dt-bl-grid .dt-blog__img { position: relative; flex: none; width: 34%; max-width: 9.5rem; }
+  .dt-bl-grid .dt-blog__img img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; }
+  .dt-bl-grid .dt-blog__body { min-width: 0; padding: .75rem .85rem .8rem; }
+  .dt-bl-grid .dt-blog__meta { gap: .3rem .6rem; font-size: .8125rem; }
+  .dt-bl-grid .dt-blog__body h3 { margin-top: .4rem; font-size: 1rem; line-height: 1.3; }
+  .dt-bl-grid .dt-blog__body > p:not(.dt-blog__meta) { display: none; }
+  .dt-bl-grid .dt-blog__body .dt-more { padding-top: .5rem; font-size: .9375rem; }
+  .dt-bl-cats__grid { grid-template-columns: 1fr; gap: .6rem; }
+  /* Pager fits at 360: arrows only, slightly smaller boxes. */
+  .dt-bl-pager, .dt-bl-pager__list { gap: .3rem; }
+  .dt-bl-pager__btn { min-width: 2.55rem; height: 2.55rem; }
+  .dt-bl-pager__step { padding: 0 .6rem; }
+  .dt-bl-pager__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dt-bl-chip, .dt-bl-pager__btn, .dt-bl-feature__media img, .dt-bl-grid .dt-blog__img img { transition: none; }
+  .dt-bl-feature:hover .dt-bl-feature__media img, .dt-bl-grid .dt-blog__card:hover .dt-blog__img img { transform: none; }
+}

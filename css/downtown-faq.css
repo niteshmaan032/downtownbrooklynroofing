@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Downtown Brooklyn Roofing: faq.html
+   Loads after css/downtown.css and css/downtown-sections.css. The hero is the
+   shared page hero (.dt-hero--page), the answers reuse the homepage accordion
+   (.dt-faq__list), and the lower sections reuse homepage blocks (banner, blog
+   cards, reviews, areas, contact). This file adds the hero search, the
+   numbered topic rail, the topic groups, and the "Still have a question?"
+   block. Prefix dt-fq-. Links never get text decoration: hover = color change.
+
+     1. Hero search (inside the navy copy panel)
+     2. Topic rail (desktop: sticky, scrolls on its own, all 10 topics fit
+        under the header at 1440x630)
+     3. Topic groups
+     4. Still have a question?
+     5. Responsive: the rail becomes a sideways chip row
+   ========================================================================== */
+
+/* 1. Hero search ------------------------------------------------------------- */
+.dt-fq-search { max-width: 34rem; margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .16); }
+.dt-fq-search__label { display: block; margin-bottom: .45rem; font-size: .9375rem; font-weight: 700; }
+.dt-fq-search__field { position: relative; }
+.dt-fq-search__field svg { position: absolute; top: 50%; left: .95rem; width: 1.15rem; height: 1.15rem; color: var(--dt-navy); transform: translateY(-50%); pointer-events: none; }
+.dt-fq-search__field input { width: 100%; min-height: 3.1rem; padding: .6rem 1rem .6rem 2.75rem; border: 2px solid transparent; border-radius: var(--dt-radius-sm); background: #fff; color: var(--dt-black); font-size: 1rem; font-weight: 500; }
+.dt-fq-search__field input::placeholder { color: #55536A; }
+.dt-fq-search__field input:focus { border-color: var(--dt-red); outline: none; }
+.dt-fq-search__status { min-height: 1.35em; margin-top: .4rem; color: rgba(255, 255, 255, .9); font-size: .875rem; line-height: 1.35; }
+
+/* 2. Topic rail ---------------------------------------------------------------- */
+.dt-fq-body__inner { display: grid; grid-template-columns: minmax(0, 18.5rem) minmax(0, 1fr); align-items: start; gap: clamp(1.5rem, 1rem + 2.5vw, 3.25rem); }
+/* The only sticky element besides the header (Sean allows it on the FAQ page). */
+.dt-fq-rail { position: sticky; top: calc(5.25rem + 1px + .75rem); min-width: 0; }
+.dt-fq-rail__box { overflow: hidden; border: 1px solid var(--dt-line); border-radius: var(--dt-radius); background: #fff; }
+.dt-fq-rail__title { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem 1rem; background: var(--dt-navy); color: #fff; font-size: .9375rem; font-weight: 800; }
+.dt-fq-rail__title span { color: rgba(255, 255, 255, .8); font-size: .8125rem; font-weight: 600; }
+.dt-fq-rail__list { display: grid; gap: .1rem; padding: .35rem; }
+.dt-fq-rail__list a {
+  display: grid; grid-template-columns: 1.85rem minmax(0, 1fr) 1.3rem; align-items: center; gap: .65rem;
+  min-height: 2.45rem; padding: .25rem .6rem .25rem .3rem; border-radius: var(--dt-radius-sm);
+  font-size: .9375rem; font-weight: 700; line-height: 1.25;
+  transition: background-color .18s, color .18s;
+}
+.dt-fq-rail__list a:hover { color: var(--dt-red); }
+.dt-fq-rail__list a.is-active { background: var(--dt-navy-tint); color: var(--dt-navy); }
+/* Number on the left, the topic's icon on the right (Sean, Dec 7). */
+.dt-fq-rail__num { display: grid; place-items: center; width: 1.85rem; height: 1.85rem; border: 1.5px solid var(--dt-line); border-radius: 6px; background: #fff; color: var(--dt-navy); font-size: .8438rem; font-weight: 800; transition: background-color .18s, border-color .18s, color .18s; }
+.dt-fq-rail__list a.is-active .dt-fq-rail__num { border-color: var(--dt-red); background: var(--dt-red); color: #fff; }
+.dt-fq-rail__icon { display: grid; place-items: center; color: var(--dt-red); }
+.dt-fq-rail__icon svg { width: 1.15rem; height: 1.15rem; stroke-width: 1.9; }
+.dt-fq-rail__list li.is-empty a { opacity: .45; }
+.dt-fq-rail__help { display: grid; gap: .75rem; margin-top: .75rem; padding: 1rem; border: 1px solid var(--dt-line); border-top: 4px solid var(--dt-red); border-radius: var(--dt-radius); background: #fff; font-size: .9375rem; line-height: 1.45; }
+.dt-fq-rail__help strong { display: block; margin-bottom: .1rem; font-size: 1.0313rem; }
+/* The rail scrolls on its own, so the call card stays reachable on short screens. */
+@media (min-width: 64rem) {
+  .dt-fq-rail { max-height: calc(100vh - 5.25rem - 1.5rem); overflow-y: auto; overscroll-behavior: contain; padding-bottom: 1rem; scrollbar-width: thin; }
+}
+
+/* 3. Topic groups ---------------------------------------------------------------- */
+.dt-fq-groups { display: grid; gap: 1.6rem; min-width: 0; }
+section.dt-fq-group { scroll-margin-top: calc(5.25rem + 1.25rem); }
+.dt-fq-group[hidden] { display: none; }
+.dt-fq-group__title { display: flex; align-items: center; gap: .75rem; margin-bottom: .8rem; padding-bottom: .65rem; border-bottom: 2px solid var(--dt-navy); font-size: clamp(1.35rem, 1.15rem + .7vw, 1.75rem); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
+.dt-fq-group__title:focus { outline: none; }
+.dt-fq-group__num { display: grid; place-items: center; flex: none; width: 2.4rem; height: 2.4rem; border-radius: var(--dt-radius-sm); background: var(--dt-red); color: #fff; font-size: 1.0625rem; letter-spacing: 0; }
+.dt-fq-group__icon { display: grid; place-items: center; flex: none; width: 2.4rem; height: 2.4rem; margin-left: auto; border-radius: var(--dt-radius-sm); background: var(--dt-navy); color: #fff; }
+.dt-fq-group__icon svg { width: 1.2rem; height: 1.2rem; stroke-width: 1.9; }
+.dt-fq-group .dt-faq__list { gap: .5rem; }
+.dt-fq-group .dt-faq__list summary { padding: .78rem 1rem .78rem 1.15rem; font-size: 1.0313rem; }
+.dt-fq-group .dt-faq__list details p { padding: 0 3.5rem 1rem 1.15rem; font-size: 1rem; }
+.dt-fq-group .dt-faq__list details[hidden] { display: none; }
+.dt-fq-empty { padding: 1.25rem 1.4rem; border: 1px dashed #C4C2D6; border-radius: var(--dt-radius); background: #fff; }
+.dt-fq-empty[hidden] { display: none; }
+.dt-fq-empty__clear { padding: 0; border: 0; background: none; color: var(--dt-red); font-weight: 700; cursor: pointer; transition: color .18s; }
+.dt-fq-empty__clear:hover { color: var(--dt-red-dark); }
+
+/* The swipe hint only shows while the rail is a row of chips. */
+.dt-swipe.dt-fq-swipe { display: none; }
+
+/* 4. Still have a question? --------------------------------------------------------- */
+.dt-fq-ask__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 1.5rem clamp(2rem, 4vw, 4rem); }
+.dt-fq-ask__actions { margin-top: 1.25rem; }
+.dt-fq-ask__list { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.dt-fq-ask__list li { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.1rem; border: 1px solid var(--dt-line); border-left: 4px solid var(--dt-red); border-radius: var(--dt-radius); background: var(--dt-soft); line-height: 1.4; }
+.dt-fq-ask__list strong { display: block; font-size: 1.0313rem; }
+.dt-fq-ask__list span:not(.dt-iconbox) { display: block; font-size: .9375rem; }
+
+/* 5. Responsive ------------------------------------------------------------------------ */
+@media (max-width: 63.99rem) {
+  /* The rail becomes a row of numbered topic chips that sticks under the header. */
+  .dt-fq-body { padding-top: 0; }
+  .dt-fq-body__inner { grid-template-columns: 1fr; gap: 1.1rem; }
+  .dt-fq-rail { top: calc(5.25rem + 1px); z-index: 5; margin-inline: calc(var(--dt-gutter) * -1); padding: .6rem 0; border-bottom: 1px solid var(--dt-line); background: var(--dt-soft); }
+  .dt-fq-rail__box { overflow: visible; border: 0; border-radius: 0; background: none; }
+  .dt-fq-rail__title, .dt-fq-rail__help { display: none; }
+  .dt-fq-rail__list { display: flex; gap: .5rem; overflow-x: auto; padding: 0 var(--dt-gutter); scroll-padding-inline: var(--dt-gutter); scrollbar-width: none; }
+  .dt-fq-rail__list::-webkit-scrollbar { display: none; }
+  .dt-fq-rail__list li { flex: none; }
+  .dt-fq-rail__list a { grid-template-columns: auto auto; gap: .5rem; min-height: 2.75rem; padding: .3rem .95rem .3rem .35rem; border: 1px solid var(--dt-line); border-radius: 999px; background: #fff; white-space: nowrap; }
+  .dt-fq-rail__list a.is-active { border-color: var(--dt-navy); background: var(--dt-navy); color: #fff; }
+  .dt-fq-rail__num { width: 2rem; height: 2rem; border-radius: 999px; }
+  .dt-fq-rail__icon { display: none; }
+  /* Ten chips never fit on a phone or tablet, so say so under the row. */
+  .dt-swipe.dt-fq-swipe { display: flex; margin: -.5rem 0 -.2rem; }
+  section.dt-fq-group { scroll-margin-top: calc(5.25rem + 5.5rem); }
+
+  .dt-fq-ask__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 47.99rem) {
+  .dt-fq-search { margin-top: 1rem; padding-top: .9rem; }
+  .dt-fq-rail { top: calc(4.25rem + 1px); }
+  section.dt-fq-group { scroll-margin-top: calc(4.25rem + 5.5rem); }
+  .dt-fq-groups { gap: 1.4rem; }
+  .dt-fq-group__num, .dt-fq-group__icon { width: 2.15rem; height: 2.15rem; }
+  .dt-fq-group .dt-faq__list summary { padding: .75rem .8rem .75rem .95rem; font-size: 1rem; }
+  .dt-fq-group .dt-faq__list details p { padding: 0 .95rem .95rem; }
+  .dt-fq-ask__list { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dt-fq-rail__list a, .dt-fq-rail__num { transition: none; }
+}

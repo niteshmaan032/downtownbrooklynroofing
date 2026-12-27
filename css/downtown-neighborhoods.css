@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Downtown Brooklyn Roofing: Neighborhoods We Serve (neighborhoods.html) and
+   Roofing in Fort Greene (neighborhood-fort-greene.html)
+   Page-only styles. Shared parts (header, hero, banner, service cards, types,
+   areas, FAQ, contact, footer) come from downtown.css and downtown-sections.css.
+   Links never get a text decoration (Nitesh, Dec 21): hover changes the color only.
+
+     1. Hub: service area intro + map
+     2. Hub: Downtown Brooklyn home card + neighborhood cards
+     3. Hub: "Don't see your neighborhood?" chips (inside the photo banner)
+     4. Hub: "Common in" line on the type cards
+     5. Fort Greene: intro
+     6. Fort Greene: building types
+     7. Fort Greene: roof plan with leak points
+     8. Fort Greene: why us
+     9. Fort Greene: reading list
+   ========================================================================== */
+
+/* Anchors stop below the sticky header */
+main [id] { scroll-margin-top: 6.5rem; }
+
+/* 1. Hub: service area intro + map ------------------------------------------ */
+.dt-nb-intro__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.25rem, 1rem + 2vw, 3rem); align-items: stretch; }
+.dt-nb-intro__copy > p + p { margin-top: .75rem; }
+.dt-nb-intro__ticks { margin-top: 1rem; }
+.dt-nb-jump__label { margin-top: 1.1rem; font-size: .9375rem; font-weight: 700; }
+.dt-nb-jump { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.dt-nb-jump a {
+  display: inline-flex; align-items: center; min-height: 2.25rem; padding: .3rem .8rem; border: 1px solid var(--dt-line); border-radius: 999px;
+  background: var(--dt-soft); font-size: .875rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+.dt-nb-jump a:hover { border-color: var(--dt-red); background: var(--dt-red-tint); color: var(--dt-red); }
+.dt-nb-map { position: relative; display: flex; flex-direction: column; min-height: 26rem; overflow: hidden; border-radius: var(--dt-radius); background: var(--dt-navy); }
+.dt-nb-map iframe { flex: 1; width: 100%; min-height: 22rem; border: 0; }
+.dt-nb-map__legend { display: flex; align-items: flex-start; gap: .65rem; padding: .85rem 1.1rem; color: #fff; font-size: .9375rem; line-height: 1.4; }
+.dt-nb-map__legend svg { flex: none; width: 1.2rem; height: 1.2rem; margin-top: .1rem; color: var(--dt-red); }
+.dt-nb-map__legend strong { display: block; }
+.dt-nb-map__legend a { text-decoration: none; transition: color .18s; }
+.dt-nb-map__legend a:hover { color: #FFB3B3; }
+@media (max-width: 63.99rem) {
+  .dt-nb-intro__grid { grid-template-columns: 1fr; }
+  .dt-nb-map { min-height: 0; }
+  .dt-nb-map iframe { min-height: 20rem; }
+}
+
+/* 2. Hub: Downtown Brooklyn home card + neighborhood cards ---------------------- */
+.dt-nb-home { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); overflow: hidden; margin-bottom: 1rem; border-radius: var(--dt-radius); background: var(--dt-navy); color: #fff; }
+.dt-nb-home__photo { position: relative; min-height: 19rem; }
+.dt-nb-home__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% center; }
+.dt-nb-home__photo figcaption { position: absolute; left: 1rem; top: 1rem; }
+.dt-nb-home__badge { display: inline-block; padding: .35rem .75rem; border-radius: 6px; background: var(--dt-red); color: #fff; font-size: .875rem; font-weight: 700; }
+.dt-nb-home__body { padding: clamp(1.25rem, 1rem + 1.25vw, 2rem); }
+.dt-nb-home .dt-nb-card__where { color: #fff; }
+.dt-nb-home__name { margin-top: .2rem; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+.dt-nb-home__body > p { margin-top: .6rem; }
+.dt-nb-home__ticks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1.25rem; margin-top: 1rem; }
+.dt-nb-home__ticks svg { color: #FF6B6B; }
+.dt-nb-home__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.dt-nb-home .dt-btn--navy { background: #fff; color: var(--dt-navy); }
+.dt-nb-home .dt-btn--navy:hover { background: var(--dt-navy-tint); }
+
+.dt-nb-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+.dt-nb-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; padding: 1.1rem 1.1rem 1.2rem;
+  border: 1px solid var(--dt-line); border-radius: var(--dt-radius); background: #fff; transition: border-color .18s, box-shadow .18s;
+}
+.dt-nb-card:hover { border-color: var(--dt-navy); box-shadow: var(--dt-shadow); }
+.dt-nb-card__where { display: flex; align-items: center; gap: .5rem; color: var(--dt-red); font-size: .875rem; font-weight: 700; line-height: 1.3; }
+.dt-nb-card__n { display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.6rem; padding-inline: .3rem; border-radius: 5px; background: var(--dt-navy); color: #fff; font-size: .75rem; letter-spacing: 0; }
+.dt-nb-home .dt-nb-card__n { background: var(--dt-red); }
+.dt-nb-card__name { font-size: 1.25rem; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.dt-nb-card__name a { color: var(--dt-red); text-decoration: none; transition: color .18s; }
+.dt-nb-card__name a:hover { color: var(--dt-navy); }
+.dt-nb-card > p:not([class]) { flex: 1; font-size: .9375rem; }
+.dt-nb-card .dt-ticks { gap: .3rem; font-size: .9063rem; }
+.dt-nb-card .dt-ticks li { white-space: nowrap; }
+.dt-nb-card .dt-ticks svg { width: 1.05rem; height: 1.05rem; }
+.dt-nb-card .dt-btn { margin-top: .35rem; }
+.dt-nb-card--page { border-color: var(--dt-red); box-shadow: inset 0 4px 0 var(--dt-red); }
+@media (max-width: 79.99rem) { .dt-nb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 63.99rem) {
+  .dt-nb-home { grid-template-columns: 1fr; }
+  .dt-nb-home__photo { min-height: 0; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 35rem) {
+  .dt-nb-grid { grid-template-columns: 1fr; gap: .75rem; }
+  .dt-nb-home__ticks { grid-template-columns: 1fr; }
+  .dt-nb-home__actions .dt-btn { flex: 1 1 100%; }
+  .dt-nb-home__photo { aspect-ratio: 4 / 3; }
+}
+
+/* 3. Hub: "Don't see your neighborhood?" chips inside the photo banner ---------- */
+.dt-nb-more { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+.dt-nb-more li { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .75rem; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; background: rgba(255, 255, 255, .08); color: #fff; font-size: .875rem; font-weight: 600; white-space: nowrap; }
+.dt-nb-more svg { width: .95rem; height: .95rem; color: #FF6B6B; }
+
+/* 4. Hub: "Common in" line on the type cards -------------------------------------- */
+.dt-nb-where { margin-top: auto; padding-top: .65rem; border-top: 1px solid var(--dt-line); font-size: .875rem; }
+.dt-nb-where strong { display: block; color: var(--dt-red); font-size: .8125rem; letter-spacing: .03em; text-transform: uppercase; }
+
+/* 5. Fort Greene: intro --------------------------------------------------------------- */
+.dt-fg-intro__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(1.25rem, 1rem + 2vw, 3rem); align-items: center; }
+.dt-fg-intro__media { position: relative; }
+.dt-fg-intro__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 55%; border-radius: var(--dt-radius); }
+.dt-fg-intro__media::before { content: ""; position: absolute; top: -.6rem; left: -.6rem; width: 5rem; height: 5rem; border-top: 5px solid var(--dt-red); border-left: 5px solid var(--dt-red); border-top-left-radius: var(--dt-radius); }
+.dt-fg-intro__card {
+  position: absolute; right: -1rem; bottom: 1.25rem; display: flex; align-items: center; gap: .75rem; padding: .85rem 1.1rem .85rem .85rem;
+  border-radius: var(--dt-radius-sm); background: var(--dt-navy); color: #fff; font-size: .9375rem; line-height: 1.35; box-shadow: var(--dt-shadow);
+}
+.dt-fg-intro__card strong { display: block; font-size: 1rem; }
+.dt-fg-intro__pin { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 6px; background: var(--dt-red); }
+.dt-fg-intro__pin svg { width: 1.2rem; height: 1.2rem; }
+.dt-fg-intro__body > p + p { margin-top: .75rem; }
+.dt-fg-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.25rem; margin-top: 1.1rem; }
+.dt-fg-facts li { display: flex; align-items: center; gap: .7rem; }
+.dt-fg-facts .dt-iconbox { width: 2.6rem; height: 2.6rem; }
+.dt-fg-facts .dt-iconbox svg { width: 1.2rem; height: 1.2rem; }
+.dt-fg-facts strong { display: block; line-height: 1.2; }
+.dt-fg-facts span:not(.dt-iconbox) { font-size: .9063rem; }
+.dt-fg-streets { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-top: 1.1rem; }
+.dt-fg-streets__label { margin-right: .2rem; font-size: .9375rem; font-weight: 700; }
+.dt-fg-streets ul { display: contents; }
+.dt-fg-streets li { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .75rem; border-radius: 999px; background: var(--dt-soft); font-size: .875rem; font-weight: 600; white-space: nowrap; }
+.dt-fg-streets svg { width: .95rem; height: .95rem; color: var(--dt-red); }
+.dt-fg-intro__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.35rem; }
+@media (max-width: 63.99rem) {
+  .dt-fg-intro__grid { grid-template-columns: 1fr; }
+  .dt-fg-intro__media { max-width: 30rem; }
+  .dt-fg-intro__media img { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 35rem) {
+  .dt-fg-intro__card { right: .75rem; bottom: .75rem; }
+  .dt-fg-intro__media::before { top: -.45rem; left: -.45rem; width: 3.5rem; height: 3.5rem; }
+  .dt-fg-facts { grid-template-columns: 1fr; }
+  .dt-fg-intro__actions .dt-btn { flex: 1 1 100%; }
+}
+
+/* 6. Fort Greene: building types ------------------------------------------------------- */
+.dt-fg-types__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.dt-fg-type { position: relative; display: flex; flex-direction: column; gap: .5rem; padding: 1.2rem 1.15rem; border-radius: var(--dt-radius); background: #fff; border: 1px solid var(--dt-line); }
+.dt-fg-type__n { position: absolute; top: .9rem; right: 1rem; color: var(--dt-navy); font-size: 1.75rem; font-weight: 800; line-height: 1; opacity: .14; }
+.dt-fg-type h3 { margin-top: .3rem; font-size: 1.1875rem; font-weight: 800; line-height: 1.25; }
+.dt-fg-type > p:not([class]) { flex: 1; font-size: .9688rem; }
+.dt-fg-type__where { padding-top: .6rem; border-top: 1px solid var(--dt-line); font-size: .9063rem; }
+.dt-fg-type__where strong { display: block; color: var(--dt-red); font-size: .8125rem; letter-spacing: .03em; text-transform: uppercase; }
+@media (max-width: 79.99rem) { .dt-fg-types__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 35rem) { .dt-fg-types__grid { grid-template-columns: 1fr; gap: .75rem; } }
+
+/* 7. Fort Greene: roof plan with leak points --------------------------------------------- */
+.dt-fg-plan__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.25rem, 1rem + 2vw, 3rem); align-items: center; }
+.dt-fg-plan__figure { padding: 1.1rem; border-radius: var(--dt-radius); background: var(--dt-soft); }
+.dt-fg-plan__svg { display: block; width: 100%; height: auto; font-family: var(--dt-font); }
+.dt-fg-plan__figure figcaption { margin-top: .5rem; font-size: .875rem; text-align: center; }
+.dt-fg-plan__nbr { fill: #E6E5EF; stroke: var(--dt-line); stroke-width: 1.5; }
+.dt-fg-plan__roof { fill: #fff; stroke: var(--dt-navy); stroke-width: 2; }
+.dt-fg-plan__wall { fill: var(--dt-navy-2); stroke: none; }
+.dt-fg-plan__cornice { fill: var(--dt-navy); stroke: none; }
+.dt-fg-plan__dentil { stroke: var(--dt-navy); stroke-width: 3; stroke-linecap: butt; }
+.dt-fg-plan__part { fill: #DDEBF5; stroke: var(--dt-navy); stroke-width: 2; }
+.dt-fg-plan__glass { stroke: #8FB3CC; stroke-width: 1.5; }
+.dt-fg-plan__chim { fill: #B7553B; stroke: #7A3424; stroke-width: 1.5; }
+.dt-fg-plan__drain { fill: var(--dt-navy); stroke: none; }
+.dt-fg-plan__flow { stroke: #8F8CA8; stroke-width: 2; stroke-dasharray: 4 5; }
+.dt-fg-plan__label { fill: var(--dt-black); font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; stroke: none; }
+.dt-fg-plan__small { fill: #4A4766; font-size: 13px; font-weight: 600; stroke: none; }
+.dt-fg-plan__pin circle { fill: var(--dt-red); stroke: #fff; stroke-width: 3; }
+.dt-fg-plan__pin text { fill: #fff; font-size: 14px; font-weight: 800; stroke: none; }
+.dt-fg-plan__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem 1.5rem; margin-top: 1.2rem; }
+.dt-fg-plan__list li { display: flex; align-items: flex-start; gap: .75rem; }
+.dt-fg-plan__n { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--dt-red); color: #fff; font-size: .9375rem; font-weight: 800; }
+.dt-fg-plan__list h3 { font-size: 1.0625rem; font-weight: 800; line-height: 1.3; }
+.dt-fg-plan__list p { margin-top: .15rem; font-size: .9375rem; line-height: 1.5; }
+@media (max-width: 63.99rem) {
+  .dt-fg-plan__grid { grid-template-columns: 1fr; }
+  .dt-fg-plan__figure { max-width: 36rem; }
+}
+@media (max-width: 35rem) {
+  .dt-fg-plan__figure { padding: .75rem; }
+  .dt-fg-plan__list { grid-template-columns: 1fr; }
+}
+
+/* 8. Fort Greene: why us ------------------------------------------------------------------- */
+.dt-fg-why__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.25rem, 1rem + 2vw, 3rem); align-items: start; }
+.dt-fg-why__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin-top: 1.25rem; }
+.dt-fg-why__tiles li { display: flex; align-items: flex-start; gap: .85rem; padding: 1rem 1.1rem; border: 1px solid var(--dt-line); border-radius: var(--dt-radius); background: #fff; }
+.dt-fg-why__tiles h3 { font-size: 1.0625rem; font-weight: 800; line-height: 1.3; }
+.dt-fg-why__tiles p { margin-top: .15rem; font-size: .9375rem; line-height: 1.5; }
+.dt-fg-why__stat { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--dt-radius-sm); background: var(--dt-red); color: #fff; font-size: 1.05rem; font-weight: 800; letter-spacing: -.02em; }
+.dt-fg-why__side { display: grid; gap: .85rem; }
+.dt-fg-why__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--dt-radius); }
+.dt-fg-why__gcard { margin: 0; }
+@media (max-width: 63.99rem) { .dt-fg-why__grid { grid-template-columns: 1fr; } .dt-fg-why__side { grid-template-columns: 1fr 1fr; align-items: center; } }
+@media (max-width: 47.99rem) { .dt-fg-why__side { grid-template-columns: 1fr; } }
+@media (max-width: 35rem) { .dt-fg-why__tiles { grid-template-columns: 1fr; } }
+
+/* 9. Fort Greene: reading list ------------------------------------------------------------- */
+.dt-fg-reads__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.dt-fg-read {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: .85rem; row-gap: .3rem; height: 100%;
+  padding: 1.1rem 1.2rem; border: 1px solid var(--dt-line); border-radius: var(--dt-radius); background: #fff; text-decoration: none;
+  transition: border-color .18s, box-shadow .18s;
+}
+.dt-fg-read:hover { border-color: var(--dt-red); box-shadow: var(--dt-shadow); }
+.dt-fg-read__icon { grid-row: 1 / 4; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--dt-radius-sm); background: var(--dt-red-tint); color: var(--dt-red); }
+.dt-fg-read__icon svg { width: 1.3rem; height: 1.3rem; }
+.dt-fg-read__topic { font-size: .8125rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--dt-red); }
+.dt-fg-read__title { font-size: 1.0625rem; font-weight: 700; line-height: 1.35; transition: color .18s; }
+.dt-fg-read:hover .dt-fg-read__title { color: var(--dt-red); }
+.dt-fg-read time { font-size: .875rem; }
+@media (max-width: 63.99rem) { .dt-fg-reads__list { grid-template-columns: 1fr; gap: .65rem; } }
+
+/* Banners between 1024 and 1280px: buttons drop under the text so the title keeps its width */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .dt-banner__inner { grid-template-columns: minmax(0, 1fr); }
+  .dt-banner__inner:has(> .dt-banner__icon) { grid-template-columns: auto minmax(0, 1fr); }
+  .dt-banner__inner:has(> .dt-banner__icon) > .dt-pair { grid-column: 2; }
+}
+/* Fort Greene intro between 1024 and 1280px: the photo fills the height of the text */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .dt-fg-intro__grid { align-items: stretch; }
+  .dt-fg-intro__media img { height: 100%; aspect-ratio: auto; min-height: 26rem; }
+}

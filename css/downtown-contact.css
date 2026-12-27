@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Downtown Brooklyn Roofing: contact-us.html only
+   Loads after downtown.css + downtown-sections.css. Same section order as
+   Astoria's contact page, in Downtown's navy and red:
+     1. Hero (HERO block below)
+     2. Three-step strip
+     3. Ways to reach us (call, visit, hours, social)
+     4. Reviews (Trustindex widget; the Google card shows until it loads)
+     5. Visit us: map + address bar | van photo + nearby neighborhoods
+     6. 24/7 banner (homepage banner component)
+     7. FAQs (homepage accordion, nothing sticky)
+   ========================================================================== */
+
+/* 1. Hero: the homepage .dt-hero, with three checks under the Call button and a
+   slightly tighter form (it has Email and Google 5-Stars on top of the homepage
+   fields, and must still end above the fold at 1440x630). ----------------------- */
+.dt-ct-hero .dt-hero__title { max-width: 30rem; }
+.dt-ct-hero__actions .dt-btn { padding-inline: 1.5rem; }
+.dt-ct-hero__checks { display: grid; gap: .45rem; margin-top: 1.1rem; }
+.dt-ct-hero__checks li { display: flex; align-items: center; gap: .6rem; font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.dt-ct-hero__tick { display: grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; border-radius: 6px; background: var(--dt-red); color: #fff; }
+.dt-ct-hero__tick svg { width: .9rem; height: .9rem; stroke-width: 3; }
+.dt-ct-hero .dt-hero__img { object-position: 30% 55%; }
+.dt-ct-card .dt-quote__body { padding-block: .75rem 1rem; }
+.dt-ct-card .dt-form { gap: .6rem; }
+.dt-ct-card .dt-form__row { gap: .6rem; }
+.dt-ct-card .dt-field { gap: .2rem; }
+.dt-ct-card .dt-field__input { min-height: 2.65rem; padding: .45rem .75rem; }
+.dt-ct-card .dt-field__input--area { height: 4.4rem; min-height: 4rem; }
+.dt-ct-card .dt-btn--block { min-height: 3rem; padding-block: .6rem; }
+.dt-ct-card .dt-form__google { margin-top: .1rem; padding-top: .55rem; border-top: 1px solid var(--dt-line); }
+/* Address + Email share a row only where the card is wide enough to show
+   "Street address in Brooklyn" in full (desktop); stacked elsewhere. */
+.dt-ct-form__pair { grid-template-columns: 1fr; }
+@media (min-width: 80rem) {
+  /* Wider form card, slimmer portrait photo between the copy and the form */
+  .dt-ct-hero .dt-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, .55fr) 32rem; }
+  .dt-ct-hero { --dt-hero-form: 32rem; }  /* background-photo hero (Dec 21): copy | form */
+  .dt-ct-hero .dt-hero__img { object-position: 29% 50%; }
+  .dt-ct-form__pair { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 47.99rem) {
+  .dt-ct-hero__actions .dt-btn { width: 100%; }
+  .dt-ct-hero__checks li { font-size: .9688rem; }
+  .dt-ct-hero .dt-hero__img { object-position: 70% 60%; }
+}
+
+/* 2. Three-step strip --------------------------------------------------------- */
+.dt-ct-steps { border-bottom: 1px solid var(--dt-line); background: #fff; }
+.dt-ct-steps__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 1rem; counter-reset: none; }
+.dt-ct-steps__list > li { position: relative; display: flex; align-items: center; gap: .85rem; padding: .3rem 1.25rem; }
+.dt-ct-steps__list > li + li { border-left: 1px solid var(--dt-line); }
+.dt-ct-steps__num { display: grid; place-items: center; flex: none; width: 2.6rem; height: 2.6rem; border-radius: var(--dt-radius-sm); background: var(--dt-navy); color: #fff; font-size: 1.125rem; font-weight: 800; }
+.dt-ct-steps__list > li:first-child .dt-ct-steps__num { background: var(--dt-red); }
+.dt-ct-steps__list strong { display: block; font-size: 1.0625rem; font-weight: 800; line-height: 1.3; }
+.dt-ct-steps__list small { display: block; font-size: .9063rem; line-height: 1.35; }
+@media (max-width: 47.99rem) {
+  .dt-ct-steps__list { grid-template-columns: 1fr; padding-block: .4rem; }
+  .dt-ct-steps__list > li { padding: .65rem 0; }
+  .dt-ct-steps__list > li + li { border-left: 0; border-top: 1px solid var(--dt-line); }
+}
+
+/* 3. Ways to reach us ---------------------------------------------------------- */
+.dt-ct-ways__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.dt-ct-way { display: flex; flex-direction: column; align-items: flex-start; padding: 1.2rem 1.25rem 1.25rem; border: 1px solid var(--dt-line); border-radius: var(--dt-radius); background: #fff; transition: border-color .18s; }
+.dt-ct-way:hover { border-color: var(--dt-red); }
+.dt-ct-way__icon { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: var(--dt-radius-sm); background: var(--dt-navy); color: #fff; }
+.dt-ct-way__icon svg { width: 1.3rem; height: 1.3rem; }
+.dt-ct-way h3 { margin-top: .85rem; font-size: 1.1563rem; font-weight: 800; line-height: 1.3; }
+.dt-ct-way p { margin-top: .3rem; font-size: .9688rem; }
+.dt-ct-way__addr { font-weight: 600; }
+.dt-ct-way__link { display: inline-flex; align-items: center; gap: .35rem; margin-top: auto; padding-top: .75rem; color: var(--dt-red); font-size: 1rem; font-weight: 800; text-decoration: none; }
+.dt-ct-way__link:hover { color: var(--dt-navy); }
+.dt-ct-way__link svg { width: 1rem; height: 1rem; }
+.dt-ct-way__social { display: flex; gap: .5rem; margin-top: auto; padding-top: .75rem; }
+.dt-ct-way__social a { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--dt-radius-sm); background: var(--dt-navy-tint); color: var(--dt-navy); text-decoration: none; transition: background-color .18s, color .18s; }
+.dt-ct-way__social a:hover { background: var(--dt-red); color: #fff; }
+.dt-ct-way__social svg { width: 1.1rem; height: 1.1rem; }
+@media (max-width: 63.99rem) { .dt-ct-ways__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Phones: one card per row, icon on the left, so the address keeps its two lines */
+@media (max-width: 35rem) {
+  .dt-ct-ways__grid { grid-template-columns: 1fr; gap: .6rem; }
+  .dt-ct-way { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: .9rem; padding: .95rem 1rem; }
+  .dt-ct-way > * { grid-column: 2; }
+  .dt-ct-way__icon { grid-column: 1; grid-row: 1 / span 3; width: 2.5rem; height: 2.5rem; }
+  .dt-ct-way h3 { margin-top: 0; font-size: 1.0625rem; }
+  .dt-ct-way__link, .dt-ct-way__social { margin-top: 0; padding-top: .45rem; }
+}
+
+/* 4. Reviews ---------------------------------------------------------------------- */
+.dt-ct-reviews__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .75rem 2rem; margin-bottom: 1.1rem; }
+.dt-ct-badge { display: inline-flex; align-items: center; gap: .65rem; padding: .5rem 1rem .5rem .6rem; border: 1px solid var(--dt-line); border-radius: var(--dt-radius-sm); background: #fff; text-decoration: none; transition: border-color .18s; }
+.dt-ct-badge:hover { border-color: var(--dt-red); }
+.dt-ct-badge svg { flex: none; width: 1.9rem; height: 1.9rem; }
+.dt-ct-badge strong { display: block; font-size: .9688rem; line-height: 1.2; }
+.dt-ct-badge .dt-stars { font-size: .9375rem; }
+.dt-ct-gcard { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem 1.4rem; padding: 1.25rem 1.4rem; border-radius: var(--dt-radius); background: var(--dt-navy-tint); }
+.dt-ct-gcard__logo { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: var(--dt-radius-sm); background: #fff; }
+.dt-ct-gcard__logo svg { width: 2rem; height: 2rem; }
+.dt-ct-gcard__title { font-size: 1.3rem; font-weight: 800; line-height: 1.25; }
+.dt-ct-gcard__title .dt-stars { font-size: 1.15rem; }
+.dt-ct-gcard__text { margin-top: .2rem; font-size: .9688rem; }
+@media (max-width: 47.99rem) {
+  .dt-ct-gcard { grid-template-columns: auto minmax(0, 1fr); padding: 1.1rem 1rem; }
+  .dt-ct-gcard .dt-btn { grid-column: 1 / -1; width: 100%; }
+}
+
+/* 5. Visit us ------------------------------------------------------------------------ */
+.dt-ct-office__head { margin-bottom: 1.1rem; }
+.dt-ct-office__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.25rem; }
+.dt-ct-office__place { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--dt-line); border-radius: var(--dt-radius); background: #fff; }
+.dt-ct-office__map { flex: 1; min-height: 22rem; }
+.dt-ct-office__map iframe { display: block; width: 100%; height: 100%; min-height: 22rem; border: 0; }
+.dt-ct-office__address { display: flex; align-items: center; gap: .85rem; padding: .9rem 1.1rem; border-top: 1px solid var(--dt-line); text-decoration: none; }
+.dt-ct-office__icon { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: var(--dt-radius-sm); background: var(--dt-red); color: #fff; }
+.dt-ct-office__icon svg { width: 1.15rem; height: 1.15rem; }
+.dt-ct-office__body { flex: 1; min-width: 0; }
+.dt-ct-office__body small { display: block; font-size: .8125rem; font-weight: 700; }
+.dt-ct-office__body span { font-weight: 700; line-height: 1.4; }
+.dt-ct-office__go { display: inline-flex; align-items: center; gap: .35rem; color: var(--dt-red); font-size: .9375rem; font-weight: 800; white-space: nowrap; transition: color .18s; }
+.dt-ct-office__go svg { width: 1rem; height: 1rem; }
+.dt-ct-office__address:hover .dt-ct-office__go { color: var(--dt-navy); }
+.dt-ct-office__side { display: flex; flex-direction: column; gap: 1rem; }
+.dt-ct-office__photo { overflow: hidden; border-radius: var(--dt-radius); }
+.dt-ct-office__photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 62%; }
+.dt-ct-office__near { padding: 1.05rem 1.2rem; border-left: 4px solid var(--dt-red); border-radius: 0 var(--dt-radius) var(--dt-radius) 0; background: #fff; }
+.dt-ct-office__near p { font-size: .9688rem; }
+.dt-ct-office__chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .75rem; }
+.dt-ct-office__chips a { display: inline-flex; align-items: center; min-height: 2.2rem; padding: .3rem .8rem; border: 1px solid var(--dt-line); border-radius: 999px; background: var(--dt-soft); font-size: .9063rem; font-weight: 700; text-decoration: none; transition: border-color .18s, color .18s; }
+.dt-ct-office__chips a:hover { border-color: var(--dt-red); color: var(--dt-red); }
+@media (max-width: 63.99rem) {
+  .dt-ct-office__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 35rem) {
+  .dt-ct-office__map, .dt-ct-office__map iframe { min-height: 18rem; }
+  .dt-ct-office__address { flex-wrap: wrap; }
+  .dt-ct-office__go { width: 100%; padding-left: 3.35rem; }
+}
+
+/* 7. FAQs: homepage accordion; the side column stays static (Sean, Dec 18) */
+.dt-ct-faq .dt-faq__side { position: static; }
+
+/* Trustindex widget (Dec 24): once it has drawn, it replaces the Google card */
+.dt-ct-reviews .dt-container:has(.dt-ti [class*="ti-widget"]) .dt-ct-gcard { display: none; }
